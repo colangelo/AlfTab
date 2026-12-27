@@ -375,6 +375,8 @@ class AppearanceTab: NSObject {
     static var animationsButton: NSButton!
     static var customizeStyleSheet: CustomizeStyleSheet!
     static var animationsSheet: AnimationsSheet!
+    static var highlightSheet: HighlightSheet!
+    static var highlightButton: NSButton!
 
     // References used by `refreshProLockUi()` to update Pro-lock affordances while Settings stays open.
     private static weak var styleButtonsStack: NSStackView?
@@ -393,6 +395,7 @@ class AppearanceTab: NSObject {
     static func initTab() -> NSView {
         customizeStyleButton = NSButton(title: getCustomizeStyleButtonTitle(), target: self, action: #selector(showCustomizeStyleSheet))
         animationsButton = NSButton(title: NSLocalizedString("Animations", comment: "") + "…", target: self, action: #selector(showAnimationsSheet))
+        highlightButton = NSButton(title: NSLocalizedString("Highlight", comment: "") + "…", target: self, action: #selector(showHighlightSheet))
         // Sheets are constructed lazily on first show — see `showCustomizeStyleSheet` /
         // `showAnimationsSheet`. Pre-build search is satisfied by the sheets' static
         // `searchableStrings`, consulted through `SettingsSearchIndex`.
@@ -412,8 +415,10 @@ class AppearanceTab: NSObject {
         // when the static ref is nilled.
         customizeStyleButton = nil
         animationsButton = nil
+        highlightButton = nil
         customizeStyleSheet = nil
         animationsSheet = nil
+        highlightSheet = nil
         autoSegmentOverlayRef = nil
         shortcutStyleSegmentOverlayRef = nil
         overrideInfoIcons.removeAll()
@@ -428,7 +433,9 @@ class AppearanceTab: NSObject {
         // 20pt here pushes the TGV content to `container.leading + 20`, while the section title
         // sits at `container.leading + TableGroupView.padding(10)` — a 10pt visible misalignment
         // between the title and the row content below it.
-        let view = TableGroupSetView(originalViews: [appearanceView, multipleScreensView, animationsButton], titleTableGroupSpacing: 15, padding: 0, bottomPadding: 0)
+        let sheetButtons = NSStackView(views: [highlightButton, animationsButton])
+        sheetButtons.orientation = .horizontal
+        let view = TableGroupSetView(originalViews: [appearanceView, multipleScreensView, sheetButtons], titleTableGroupSpacing: 15, padding: 0, bottomPadding: 0)
         view.translatesAutoresizingMaskIntoConstraints = false
         view.widthAnchor.constraint(equalToConstant: view.fittingSize.width).isActive = true
         return view
@@ -621,6 +628,11 @@ class AppearanceTab: NSObject {
     @objc static func showAnimationsSheet() {
         if animationsSheet == nil { animationsSheet = AnimationsSheet() }
         SettingsWindow.shared.beginSheetWithSearchHighlight(animationsSheet)
+    }
+
+    @objc static func showHighlightSheet() {
+        if highlightSheet == nil { highlightSheet = HighlightSheet() }
+        SettingsWindow.shared.beginSheetWithSearchHighlight(highlightSheet)
     }
 
     /// Re-sync the Auto-segment overlay's state (badge + icon/label color). Called on click,

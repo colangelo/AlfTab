@@ -382,6 +382,7 @@ extension Preferences {
     static let staticShortcutKeys = [
         "focusWindowShortcut", "previousWindowShortcut", "cancelShortcut", "closeWindowShortcut",
         "minDeminWindowShortcut", "toggleFullscreenWindowShortcut", "quitAppShortcut", "hideShowAppShortcut", "searchShortcut",
+        "openSettingsShortcut",
     ]
 
     static func shortcutStorage(_ shortcut: Shortcut?, _ stringRepresentation: String?) -> NSDictionary {

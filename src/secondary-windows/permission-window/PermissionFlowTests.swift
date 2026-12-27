@@ -138,6 +138,33 @@ final class PermissionFlowTests: XCTestCase {
         XCTAssertEqual(PermissionFlow.primaryAction(accessibility: .granted, screenRecording: .granted), .close)
         XCTAssertEqual(PermissionFlow.primaryAction(accessibility: .granted, screenRecording: .skipped), .close)
     }
+
+    // MARK: - Settings › Permissions area
+
+    func testAllowedPermissionOffersTheSystemSettingsPane() {
+        XCTAssertEqual(PermissionsArea.row(.granted, need: .required), .init(badge: .allowed, action: .openSettings))
+        XCTAssertEqual(PermissionsArea.row(.granted, need: .niceToHave), .init(badge: .allowed, action: .openSettings))
+    }
+
+    func testMissingRequiredPermissionIsFlaggedAsRequiredAndOffersGrant() {
+        XCTAssertEqual(PermissionsArea.row(.notGranted, need: .required), .init(badge: .missingRequired, action: .grant))
+    }
+
+    func testMissingNiceToHavePermissionIsFlaggedSoftlyAndOffersGrant() {
+        XCTAssertEqual(PermissionsArea.row(.notGranted, need: .niceToHave), .init(badge: .missingNiceToHave, action: .grant))
+    }
+
+    func testSkippedPermissionShowsSkippedAndStillOffersGrant() {
+        XCTAssertEqual(PermissionsArea.row(.skipped, need: .niceToHave), .init(badge: .skipped, action: .grant))
+    }
+
+    func testOnlyAnAllowedPermissionTurningOffCountsAsRevoked() {
+        XCTAssertTrue(PermissionsArea.wasRevoked(.granted, .notGranted))
+        XCTAssertFalse(PermissionsArea.wasRevoked(.granted, .granted))
+        XCTAssertFalse(PermissionsArea.wasRevoked(.notGranted, .notGranted))
+        XCTAssertFalse(PermissionsArea.wasRevoked(.notGranted, .granted))
+        XCTAssertFalse(PermissionsArea.wasRevoked(.granted, .skipped))
+    }
 }
 
 final class PermissionGuideTests: XCTestCase {

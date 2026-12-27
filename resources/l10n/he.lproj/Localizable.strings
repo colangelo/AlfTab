@@ -1,4 +1,5 @@
 "%@ now has a Pro tier" = "ל-%@ יש כעת מסלול Pro";
+"%@ was turned off" = "%@ כובה";
 "%@ — last seen %@" = "%1$@ — נצפה לאחרונה %2$@";
 "12 windows to browse" = "12 חלונות לעיון";
 "2 matching windows" = "2 חלונות תואמים";
@@ -31,14 +32,18 @@
 "All Windows" = "כל החלונות";
 "Allowed" = "מותר";
 "Alphabetical Order" = "סדר אלפביתי";
+"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "ל-AltTab לא הייתה גישה למקלדת או לעכבר. אפשר לנסות שוב או לצאת מ-AltTab.";
+"AltTab couldn’t start." = "לא ניתן היה להפעיל את AltTab.";
 "AltTab crashed last time you used it. Sending a crash report will help get the issue fixed" = "AltTab קרס בפעם האחרונה שהשתמשת בו. שליחת דיווח קריסה תסייע לתקן את הבעיה";
 "AltTab doesn’t support app-specific access. Click %@" = "AltTab אינו תומך בגישה המוגבלת ליישומים מסוימים\nיש ללחוץ על %@";
 "AltTab is ready" = "AltTab מוכן";
 "AltTab is running without Screen Recording permissions. %@ won’t show." = "AltTab פועל ללא הרשאות הקלטת מסך. %@ לא יוצגו.";
 "AltTab needs access to all apps to switch between their windows." = "כדי לעבור בין החלונות של כל היישומים, דרושה ל־AltTab גישה לכולם.";
+"AltTab needs it to work fully. Click to grant it again in Settings › Permissions." = "AltTab צריך זאת כדי לפעול במלואו. יש ללחוץ כדי לאשר שוב בהגדרות › הרשאות.";
 "AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:" = "קובץ ההגדרות של AltTab הוא קישור סימבולי. macOS אינו תומך בקישורים סימבוליים עבור הגדרות. אנא השתמש בקובץ תקין במקום קישור סימבולי כאן:";
 "AltTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:" = "קובץ ההגדרות של AltTab אינו ניתן לכתיבה על ידי החשבון שלך. אנא תקן את הבעלות וההרשאות של הקובץ כאן:";
 "AltTab Pro" = "AltTab Pro";
+"AltTab Pro is still here" = "AltTab Pro עדיין כאן";
 "AltTab requires some permissions" = "AltTab זקוק לכמה הרשאות";
 "AltTab requires this permission to focus windows for you." = "AltTab זקוק להרשאה זו כדי להביא חלונות לחזית עבורך.";
 "AltTab requires this permission to show you pictures of each window." = "AltTab זקוק להרשאה זו כדי להציג לך תמונה של כל חלון.";
@@ -65,6 +70,7 @@
 "Auto Size — larger previews with few windows, more at once with many" = "גודל אוטומטי — תצוגות מקדימות גדולות יותר עם מעט חלונות, יותר בבת אחת עם רבים";
 "Auto-install updates periodically" = "התקן עדכונים אוטומטית מעת לעת";
 "Automatic activation failed" = "ההפעלה האוטומטית נכשלה";
+"Border thickness" = "עובי המסגרת";
 "Breakfast" = "ארוחת בוקר";
 "Brief description of the bug" = "תיאור קצר של הבאג";
 "Brief description of the change" = "תיאור קצר של השינוי";
@@ -82,6 +88,7 @@
 "Click %@" = "יש ללחוץ על %@";
 "Close" = "סגור";
 "Close window" = "סגור חלון";
+"Color" = "צבע";
 "Conflicting shortcut" = "קיצור דרך מתנגש";
 "Continue" = "המשך";
 "Continue without thumbnails" = "המשך ללא תמונות ממוזערות";
@@ -103,6 +110,7 @@
 "Deactivation was rejected by the server." = "ביטול ההפעלה נדחה על ידי השרת.";
 "Debug Logs" = "יומני איתור באגים";
 "Device Control" = "שליטה במכשיר";
+"Dim the other windows" = "עמעום החלונות האחרים";
 "Dinner" = "ארוחת ערב";
 "Disabled" = "מושבת";
 "Do Not Move" = "אל תעביר";
@@ -112,6 +120,8 @@
 "Done" = "בוצע";
 "Don’t check for updates periodically" = "אל תחפש עדכונים מעת לעת";
 "Don’t send" = "אל תשלח";
+"Duration of a full-screen move" = "משך תזוזה על פני כל המסך";
+"Duration of a one-step move" = "משך תזוזה של צעד אחד";
 "During your trial" = "במהלך תקופת הניסיון";
 "e.g. com.example.app" = "לדוגמה: com.example.app";
 "e.g. Debug" = "לדוגמה: Debug";
@@ -125,6 +135,7 @@
 "Fade out animation of Switcher" = "אנימציית היעלמות הדרגתית של המחליף";
 "Failed to import settings" = "ייבוא ההגדרות נכשל";
 "Feature" = "תכונה";
+"Fill" = "מילוי";
 "Filtering" = "סינון";
 "Find a window by typing" = "מציאת חלון באמצעות הקלדה";
 "Fixed size" = "גודל קבוע";
@@ -140,6 +151,8 @@
 "Get Pro to keep these features" = "קבלו Pro כדי להמשיך להשתמש בתכונות האלה";
 "Give different groups of windows their own shortcuts." = "אפשר להקצות קיצור משלו לכל קבוצת חלונות.";
 "Give your previews more room" = "יותר מקום לתצוגות המקדימות";
+"Glass" = "זכוכית";
+"Glow" = "זוהר";
 "Go back" = "חזור";
 "Grant permission" = "הענק הרשאה";
 "Group apps" = "קבץ יישומים";
@@ -151,6 +164,7 @@
 "Hide status icons" = "הסתר סמלי מצב";
 "Hide windows" = "הסתר חלונות";
 "Hide/Show app" = "הסתר/הצג יישום";
+"Highlight" = "הדגשה";
 "Hold" = "החזק";
 "hold" = "החזק";
 "I can move myself to the Applications folder if you'd like." = "אני יכול להעביר את עצמי לתיקיית היישומים אם תרצה.";
@@ -170,6 +184,7 @@
 "Language Change" = "שינוי שפה";
 "Large" = "גדול";
 "Later" = "מאוחר יותר";
+"Lets AltTab tell you when one of its permissions is turned off." = "מאפשר ל-AltTab להודיע לך כשאחת מההרשאות שלו כובתה.";
 "License doesn't cover this version" = "הרישיון אינו מכסה גרסה זו";
 "License will remain valid and usable to activate AltTab on any machine" = "הרישיון יישאר בתוקף וניתן יהיה להשתמש בו כדי להפעיל את AltTab בכל מכשיר";
 "Light" = "בהיר";
@@ -191,22 +206,29 @@
 "Never" = "אף פעם";
 "Never send crash reports" = "אל תשלח דיווחי קריסה אף פעם";
 "Next" = "הבא";
+"Nice to have" = "רשות";
 "No response from server." = "אין תגובה מהשרת.";
 "No Window" = "אין חלון";
 "Non-active apps" = "יישומים לא פעילים";
 "Non-visible Spaces" = "מרחבים לא נראים";
+"Not allowed" = "לא מאושרת";
+"Not now" = "לא עכשיו";
 "Notes" = "פתקים";
 "Notes — List" = "פתקים — רשימה";
+"Notifications" = "עדכונים";
 "OK" = "אישור";
 "One-time purchase" = "רכישה חד־פעמית";
 "Only 1 shortcut" = "1 קיצור בלבד";
 "Only on different screen" = "רק במסך אחר";
+"Open Settings" = "פתיחת ההגדרות";
+"Open System Settings" = "פתיחת הגדרות המערכת";
 "Open Trackpad Settings…" = "פתח הגדרות משטח מגע…";
 "Order windows by" = "מיין חלונות לפי";
 "Ordering & Grouping" = "מיון וקיבוץ";
 "Overridden in Shortcut:" = "נדרס בקיצור דרך:";
 "Override System Protections" = "עקיפת הגנות המערכת";
 "Paste your license key:" = "הדבק את מפתח הרישיון שלך:";
+"Permissions" = "הרשאות";
 "Photos" = "תמונות";
 "Pick a machine to deactivate so you can activate here." = "בחר מכשיר לביטול הפעלה כדי שתוכל להפעיל כאן.";
 "Please drag AltTab into the Applications folder manually." = "גרור את AltTab לתיקיית היישומים באופן ידני.";
@@ -235,6 +257,8 @@
 "Remember my choice" = "זכור את הבחירה שלי";
 "Report a bug" = "דווח על באג";
 "Report on current version" = "דווח על הגרסה הנוכחית";
+"Required" = "נדרשת";
+"Required permissions let AltTab work at all; nice-to-have ones add features. The status updates as soon as you change it in System Settings." = "בלי ההרשאות הנדרשות AltTab לא עובד; הרשאות הרשות מוסיפות תכונות. המצב מתעדכן ברגע שמשנים אותו בהגדרות המערכת.";
 "Reset settings and restart" = "אפס הגדרות והפעל מחדש";
 "Restart Now" = "הפעל מחדש כעת";
 "Safari — Food" = "Safari — אוכל";
@@ -245,6 +269,7 @@
 "Screen showing AltTab" = "מסך המציג את AltTab";
 "Search" = "חיפוש";
 "Search — find a window by typing" = "חיפוש — מצא חלון בהקלדה";
+"Search, extra shortcuts and App Icons are a one-time purchase away." = "חיפוש, קיצורים נוספים ואייקוני יישומים זמינים ברכישה חד־פעמית.";
 "Searches started during your trial: %@" = "חיפושים שהתחילו במהלך תקופת הניסיון: %@";
 "See your windows in a compact list" = "הציגו את החלונות ברשימה קומפקטית";
 "Select %1$@ then click %2$@" = "יש לבחור את %1$@ ואז ללחוץ על %2$@";
@@ -285,6 +310,7 @@
 "Size" = "גודל";
 "Skipped" = "דולג";
 "Small" = "קטן";
+"Smooth selection movement" = "תזוזה חלקה של הבחירה";
 "Something good." = "משהו טעים.";
 "Source code" = "קוד מקור";
 "Space Order" = "סדר המרחבים";
@@ -319,6 +345,7 @@
 "Trip checklist" = "רשימת נסיעה";
 "Trip list" = "רשימת ציוד";
 "Try a different window style" = "נסו סגנון חלונות אחר";
+"Try again" = "ניסיון נוסף";
 "Try all four Pro features." = "נסו את כל ארבע התכונות של Pro.";
 "Try it right now" = "נסה עכשיו";
 "Unassign existing shortcut and continue" = "בטל שיוך של קיצור דרך קיים והמשך";
@@ -333,6 +360,7 @@
 "Updates policy" = "מדיניות עדכונים";
 "Usage" = "שימוש";
 "Use App Icons" = "שימוש בסמלי יישומים";
+"Use the system accent color" = "שימוש בצבע ההדגשה של המערכת";
 "Use Titles" = "שימוש בכותרות";
 "Version" = "גרסה";
 "View existing discussions" = "צפה בדיונים קיימים";
@@ -367,20 +395,8 @@
 "You may need to disable some conflicting system gestures" = "ייתכן שתצטרך להשבית מחוות מערכת מתנגשות מסוימות";
 "You reached for AltTab Pro this week" = "השבוע פניתם ל-AltTab Pro";
 "You're running v%1$@. v%2$@ is available. The bug you're seeing may already be fixed — please update first and check before reporting." = "אתה מריץ את v%1$@. v%2$@ זמינה. ייתכן שהבאג שאתה רואה כבר תוקן — עדכן תחילה ובדוק לפני הדיווח.";
+"You've used AltTab %@ times over the last %d months." = "השתמשת ב־AltTab %1$@ פעמים במהלך %2$d החודשים האחרונים.";
 "Your AltTab Pro trial has ended" = "תקופת הניסיון של AltTab Pro הסתיימה";
 "Your feedback will be submitted as a public GitHub issue." = "המשוב שלך יוגש כ-issue ציבורי ב-GitHub.";
 "Your Pro trial starts when AltTab is ready" = "תקופת הניסיון של Pro מתחילה כאשר AltTab מוכן";
 "Your settings reset every time AltTab restarts." = "ההגדרות שלך מתאפסות בכל פעם ש‑AltTab מופעל מחדש.";
-
-/* Startup recovery */
-"AltTab couldn’t start." = "לא ניתן היה להפעיל את AltTab.";
-
-/* Startup recovery */
-"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "ל-AltTab לא הייתה גישה למקלדת או לעכבר. אפשר לנסות שוב או לצאת מ-AltTab.";
-
-/* Startup recovery */
-"Try again" = "ניסיון נוסף";
-"AltTab Pro is still here" = "AltTab Pro עדיין כאן";
-"Not now" = "לא עכשיו";
-"Search, extra shortcuts and App Icons are a one-time purchase away." = "חיפוש, קיצורים נוספים ואייקוני יישומים זמינים ברכישה חד־פעמית.";
-"You've used AltTab %@ times over the last %d months." = "השתמשת ב־AltTab %1$@ פעמים במהלך %2$d החודשים האחרונים.";

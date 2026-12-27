@@ -155,6 +155,7 @@ class TilesView {
             hasMarkedText: hasMarkedText(),
             isMenuOpen: ContextMenuEvents.isMenuOpen,
             arrow: arrowCycleDirection(event.keyCode),
+            controlLetter: SearchModeResolver.controlLetterDirection(event.charactersIgnoringModifiers, isControlOnly: isControlOnly(event)),
             isTab: Int(event.keyCode) == kVK_Tab,
             matchesShortcut: matchesAnyWhenActiveShortcut(event, isPrintable))
         switch decision {
@@ -177,12 +178,18 @@ class TilesView {
         }
     }
 
+    private static func isControlOnly(_ event: NSEvent) -> Bool {
+        event.modifierFlags.intersection(.deviceIndependentFlagsMask).subtracting([.capsLock, .numericPad, .function]) == .control
+    }
+
     private static func cycleToDirection(_ direction: CycleDirection) -> Direction {
         switch direction {
             case .left: return .left
             case .right: return .right
             case .up: return .up
             case .down: return .down
+            case .next: return .leading
+            case .previous: return .trailing
         }
     }
 
@@ -412,7 +419,16 @@ class TilesView {
         TilePool.displayedTile(in: recycledViews, document: scrollView?.documentView) { $0.window_ === window }
     }
 
+    /// Set by a keyboard move and consumed by the next `presentSelection` while the panel is on screen: every
+    /// keyboard move (⇥, arrows, ⌃ keys) slides the highlight and scrolls smoothly, so the eye can follow the
+    /// selection. Pointer and refresh changes stay instant.
+    static var smoothNextMove = false
+
     static func presentSelection(_ session: SwitcherSession, scrollTo: String?) {
+        let motionAllowed = TilesPanel.shared.isVisible && Preferences.smoothSelectionMove
+            && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+        let smooth = motionAllowed && smoothNextMove
+        smoothNextMove = false
         let focused = boundTile(session.selectedTarget, session.selectedIndex)
         let hovered = boundTile(session.hoveredTarget, session.hoveredIndex)
         if Preferences.effectiveAppearanceStyle(session.shortcutIndex) == .appIcons {
@@ -423,7 +439,10 @@ class TilesView {
         } else {
             visibleIconLabel = nil
         }
-        thumbnailUnderLayer.updateHighlight(focusedView: focused, hoveredView: hovered !== focused ? hovered : nil)
+        let duration = smooth ? smoothMoveDuration(to: focused, scrollTo: scrollTo) : nil
+        thumbnailUnderLayer.updateHighlight(focusedView: focused, hoveredView: hovered !== focused ? hovered : nil,
+                                            slideDuration: duration)
+        dimOtherTiles(selected: focused, duration: duration)
         if thumbnailOverView.previousTarget !== hovered { thumbnailOverView.previousTarget = nil }
         if let hovered {
             if thumbnailOverView.isShowingWindowControls { thumbnailOverView.showWindowControls(for: hovered) }
@@ -431,8 +450,57 @@ class TilesView {
             thumbnailOverView.hideWindowControls()
         }
         if let id = scrollTo, let focused, focused.window_?.id == id {
-            scrollView.contentView.scrollToVisible(focused.frame)
+            reveal(focused.frame, duration: duration)
         }
+    }
+
+    /// One duration for the scroll and the slide, so they move together: it grows with the longer of the two
+    /// travels, which makes a wrap from the last row to the first slow enough to follow.
+    private static func smoothMoveDuration(to focused: TileView?, scrollTo: String?) -> TimeInterval {
+        let clipBounds = scrollView.contentView.bounds
+        let timing = Preferences.smoothMoveTiming
+        guard let focused else { return timing.step }
+        var travel = CGVector.zero
+        if let from = thumbnailUnderLayer.focusedOnScreenFrame {
+            travel = CGVector(dx: focused.frame.midX - from.midX, dy: focused.frame.midY - from.midY)
+        }
+        if scrollTo != nil, let origin = TileGridLayout.scrollOriginToReveal(focused.frame, in: clipBounds) {
+            travel.dy = max(abs(travel.dy), abs(origin.y - clipBounds.origin.y))
+        }
+        return timing.duration(travel: travel, viewSize: clipBounds.size)
+    }
+
+    /// The "Dim the other windows" highlight option: every tile but the selected one fades, and the fade follows a
+    /// smooth move with the same duration.
+    private static func dimOtherTiles(selected: TileView?, duration: TimeInterval?) {
+        let style = Preferences.highlightStyle
+        for tile in recycledViews {
+            let target = CGFloat(style.tileOpacity(isSelected: selected == nil || tile === selected))
+            guard tile.alphaValue != target else { continue }
+            if let duration, !tile.isHidden, let layer = tile.layer {
+                let fade = CABasicAnimation(keyPath: "opacity")
+                fade.fromValue = (layer.presentation() ?? layer).opacity
+                fade.duration = duration
+                fade.timingFunction = CAMediaTimingFunction(name: .easeOut)
+                layer.add(fade, forKey: "dim")
+            }
+            tile.alphaValue = target
+        }
+    }
+
+    private static func reveal(_ frame: CGRect, duration: TimeInterval?) {
+        let clipView = scrollView.contentView
+        guard let duration else {
+            clipView.scrollToVisible(frame)
+            return
+        }
+        guard let origin = TileGridLayout.scrollOriginToReveal(frame, in: clipView.bounds) else { return }
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = duration
+            context.timingFunction = CAMediaTimingFunction(name: .easeOut)
+            clipView.animator().setBoundsOrigin(origin)
+        }
+        scrollView.reflectScrolledClipView(clipView)
     }
 
     static func requestTileResponder(_ id: String?, _ session: SwitcherSession) {

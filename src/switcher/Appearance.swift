@@ -26,14 +26,22 @@ class Appearance {
     static var fontColor = NSColor.red
     static var imagesShadowColor = NSColor.red // for icon, thumbnail and windowless images
     static var material = LegacyMaterial.ultraDark
-    static var highlightBorderWidth = CGFloat(3)
+    /// Settings › Appearance › Highlight…; the Titles style draws one point thinner.
+    static var highlightBorderWidth: CGFloat {
+        CGFloat(Preferences.highlightStyle.effectiveBorderWidth(titlesStyle: currentStyle == .titles))
+    }
 
     // theme: constants
     static var enablePanelShadow = true
-    static var highlightFocusedBackgroundColor: NSColor { get { NSColor.systemAccentColor.withAlphaComponent(0.2) } }
-    static var highlightHoveredBackgroundColor: NSColor { get { NSColor.systemAccentColor.withAlphaComponent(0.1) } }
-    static var highlightFocusedBorderColor: NSColor { get { NSColor.systemAccentColor } }
-    static var highlightHoveredBorderColor: NSColor { get { NSColor.systemAccentColor.withAlphaComponent(0.7) } }
+    static var highlightColor: NSColor { highlightColor(Preferences.highlightStyle) }
+    static func highlightColor(_ style: HighlightStyle) -> NSColor { color(style.color) }
+    /// nil: the system accent colour.
+    static func color(_ rgb: HighlightStyle.RGB?) -> NSColor {
+        guard let rgb else { return NSColor.systemAccentColor }
+        return NSColor(srgbRed: rgb.red, green: rgb.green, blue: rgb.blue, alpha: 1)
+    }
+    static var highlightHoveredBackgroundColor: NSColor { highlightColor.withAlphaComponent(Preferences.highlightStyle.hoveredFill) }
+    static var highlightHoveredBorderColor: NSColor { highlightColor.withAlphaComponent(0.7) }
     static var searchMatchHighlightColor: NSColor { get { NSColor.systemYellow.withAlphaComponent(0.5) } }
     static var searchMatchForegroundColor: NSColor { get { NSColor(calibratedWhite: 0.12, alpha: 1) } }
 
@@ -76,7 +84,6 @@ class Appearance {
     }
 
     private static func updateTheme() {
-        highlightBorderWidth = currentStyle == .titles ? 2 : 3
         if currentTheme == .dark {
             darkTheme()
         } else {

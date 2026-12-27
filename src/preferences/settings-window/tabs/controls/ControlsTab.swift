@@ -51,6 +51,7 @@ class ControlsTab {
     private static let staticManagedShortcutPreferences = [
         "focusWindowShortcut", "previousWindowShortcut", "cancelShortcut", "searchShortcut",
         "closeWindowShortcut", "minDeminWindowShortcut", "toggleFullscreenWindowShortcut", "quitAppShortcut", "hideShowAppShortcut",
+        "openSettingsShortcut",
     ]
     /// Canonical id → localized label for the always-active ("when active") shortcuts. Single source
     /// of truth: `ShortcutsWhenActiveSheet` reads its row titles from here, and `conflictLabel(_:)`
@@ -65,6 +66,7 @@ class ControlsTab {
         "toggleFullscreenWindowShortcut": NSLocalizedString("Fullscreen/Defullscreen window", comment: ""),
         "quitAppShortcut": NSLocalizedString("Quit app", comment: ""),
         "hideShowAppShortcut": NSLocalizedString("Hide/Show app", comment: ""),
+        "openSettingsShortcut": NSLocalizedString("Open Settings", comment: ""),
     ]
     private static let removableShortcutPreferences = [
         "holdShortcut", "nextWindowShortcut",
@@ -112,7 +114,15 @@ class ControlsTab {
         staticManagedShortcutPreferences.forEach { applyShortcutPreference($0) }
         applyArrowKeysPreferenceWithoutDialogs()
         applyVimKeysPreferenceWithoutDialogs()
+        controlNavigationActions.forEach { addShortcut(.down, .local, Shortcut(keyEquivalent: "⌃" + $0)!, $1, nil) }
     }
+
+    /// ⌃H/J/K/L and ⌃N/P move the selection while the switcher is open, as they do in search;
+    /// in search, `TilesView` consumes them first, so they never move twice.
+    static let controlNavigationActions = [
+        "h": "ctrlCycleLeft", "l": "ctrlCycleRight", "k": "ctrlCycleUp", "j": "ctrlCycleDown",
+        "n": "ctrlCycleNext", "p": "ctrlCyclePrevious",
+    ]
 
     static func initTab() -> NSView {
         editor = ShortcutEditor(width: shortcutEditorContentWidth)

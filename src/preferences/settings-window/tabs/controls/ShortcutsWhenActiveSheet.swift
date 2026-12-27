@@ -13,6 +13,7 @@ class ShortcutsWhenActiveSheet: SheetWindow {
     private static let labelFullscreen = ControlsTab.staticShortcutLabels["toggleFullscreenWindowShortcut"]!
     private static let labelQuit = ControlsTab.staticShortcutLabels["quitAppShortcut"]!
     private static let labelHideShow = ControlsTab.staticShortcutLabels["hideShowAppShortcut"]!
+    private static let labelOpenSettings = ControlsTab.staticShortcutLabels["openSettingsShortcut"]!
 
     /// Pre-build search index for the open-button. See `SettingsSearchIndex.sheetSearchableStrings`.
     /// `ProBadgeView.proLabel` contributes the "Pro" tag rendered on the search row.
@@ -20,7 +21,7 @@ class ShortcutsWhenActiveSheet: SheetWindow {
         title,
         labelFocus, labelPrevious, labelCancel,
         labelSearch,
-        labelClose, labelMinDemin, labelFullscreen, labelQuit, labelHideShow,
+        labelClose, labelMinDemin, labelFullscreen, labelQuit, labelHideShow, labelOpenSettings,
         ProBadgeView.proLabel,
     ]
 
@@ -53,6 +54,8 @@ class ShortcutsWhenActiveSheet: SheetWindow {
         _ = table.addRow(toggleFullscreenWindowShortcut)
         _ = table.addRow(quitAppShortcut)
         _ = table.addRow(hideShowAppShortcut)
+        _ = table.addRow(leftText: Self.labelOpenSettings,
+            rightViews: [LabelAndControl.makeLabelWithRecorder(Self.labelOpenSettings, "openSettingsShortcut", Preferences.openSettingsShortcut, labelPosition: .right)[0]])
         return table
     }
 

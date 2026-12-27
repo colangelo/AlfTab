@@ -24,7 +24,7 @@ enum SearchEntryStyle {
 
 /// Kernel-local direction (decoupled from the app-only `Direction` enum, which `TilesView` maps to).
 enum CycleDirection: Equatable {
-    case left, right, up, down
+    case left, right, up, down, next, previous
 }
 
 /// Which production path the search shortcut should take. The Pro gate is applied by the caller
@@ -77,19 +77,39 @@ enum SearchModeResolver {
 
     /// Key routing while the search field is being edited. IME/menu come first so composing
     /// keystrokes are never stolen; then arrows drive selection, Tab is swallowed, a matched
-    /// when-active shortcut goes to the shortcut pipeline, and everything else (typed text,
-    /// cmd+A/C/V/X) goes to the NSSearchField. Defaults express "no signal" so callers only spell
-    /// out the facts that are true for this key-down.
-    static func routeKey(hasMarkedText: Bool = false,    // IME composing
-                         isMenuOpen: Bool = false,       // a context menu is open
-                         arrow: CycleDirection? = nil,   // non-nil iff the key is an arrow
+    /// when-active shortcut goes to the shortcut pipeline, a Ctrl+letter navigation key drives
+    /// selection, and everything else (typed text, cmd+A/C/V/X) goes to the NSSearchField. Defaults
+    /// express "no signal" so callers only spell out the facts that are true for this key-down.
+    static func routeKey(hasMarkedText: Bool = false,           // IME composing
+                         isMenuOpen: Bool = false,              // a context menu is open
+                         arrow: CycleDirection? = nil,          // non-nil iff the key is an arrow
+                         controlLetter: CycleDirection? = nil,  // from `controlLetterDirection`
                          isTab: Bool = false,
                          matchesShortcut: Bool = false) -> SearchKeyDecision {
         if hasMarkedText || isMenuOpen { return .passToField }
         if let arrow { return .cycleSelection(arrow) }
         if isTab { return .handled }
         if matchesShortcut { return .passToShortcuts }
+        if let controlLetter { return .cycleSelection(controlLetter) }
         return .passToField
+    }
+
+    /// Home-row navigation while typing: ⌃H/J/K/L move like the vim keys, ⌃N/⌃P go to the next/previous
+    /// window like the emacs bindings. A Ctrl+letter never inserts text in an NSSearchField (AppKit maps
+    /// a few to editing commands, e.g. ⌃H deleteBackward:, ⌃K deleteToEndOfParagraph:), so taking them
+    /// costs no typeable character. `letter` is `charactersIgnoringModifiers`, so it follows the
+    /// keyboard layout; `isControlOnly` is true iff Control is the only modifier held.
+    static func controlLetterDirection(_ letter: String?, isControlOnly: Bool) -> CycleDirection? {
+        guard isControlOnly, let letter else { return nil }
+        switch letter.lowercased() {
+            case "h": return .left
+            case "j": return .down
+            case "k": return .up
+            case "l": return .right
+            case "n": return .next
+            case "p": return .previous
+            default: return nil
+        }
     }
 
     static func isFieldEditable(_ mode: SearchMode) -> Bool {

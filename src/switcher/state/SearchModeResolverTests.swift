@@ -5,7 +5,7 @@ import XCTest
 /// `TilesView` / `ShortcutAction` execute these decisions; this suite is the spec for what they do.
 ///
 /// Groups: A entry · B toggle route · C enter-editing (+Pro gate) · D disable ·
-/// E escape-depends-on-entry · F nav/tab · G shortcut pass-through · H text pass-through
+/// E escape-depends-on-entry · F nav/tab · G shortcut pass-through · G2 Ctrl+letter nav · H text pass-through
 /// (cmd+A/C/V/X) · I IME/menu early return · J field editability · K printable-key
 /// disambiguation (bare typed key vs hold+key shortcut).
 final class SearchModeResolverTests: XCTestCase {
@@ -107,6 +107,47 @@ final class SearchModeResolverTests: XCTestCase {
     func testKeyArrowWinsOverMatchingShortcut() {
         // If an arrow is also bound as a shortcut, the arrow (navigation) branch takes precedence.
         XCTAssertEqual(SearchModeResolver.routeKey(arrow: .left, matchesShortcut: true), .cycleSelection(.left))
+    }
+
+    // MARK: - G2. Key routing: Ctrl+letter navigation (home-row keys, no reach for the arrows)
+
+    func testControlVimLettersMapToGridDirections() {
+        XCTAssertEqual(SearchModeResolver.controlLetterDirection("h", isControlOnly: true), .left)
+        XCTAssertEqual(SearchModeResolver.controlLetterDirection("j", isControlOnly: true), .down)
+        XCTAssertEqual(SearchModeResolver.controlLetterDirection("k", isControlOnly: true), .up)
+        XCTAssertEqual(SearchModeResolver.controlLetterDirection("l", isControlOnly: true), .right)
+    }
+
+    func testControlEmacsLettersMapToNextAndPrevious() {
+        XCTAssertEqual(SearchModeResolver.controlLetterDirection("n", isControlOnly: true), .next)
+        XCTAssertEqual(SearchModeResolver.controlLetterDirection("p", isControlOnly: true), .previous)
+    }
+
+    func testControlLetterIgnoresCase() {
+        XCTAssertEqual(SearchModeResolver.controlLetterDirection("J", isControlOnly: true), .down)
+    }
+
+    func testLetterWithoutControlOnlyIsNotNavigation() {
+        // Bare `j` is typed text; ⌃⌥J / ⌃⇧J / ⌘J are someone else's chord.
+        XCTAssertNil(SearchModeResolver.controlLetterDirection("j", isControlOnly: false))
+    }
+
+    func testOtherControlLettersAreNotNavigation() {
+        XCTAssertNil(SearchModeResolver.controlLetterDirection("a", isControlOnly: true))
+        XCTAssertNil(SearchModeResolver.controlLetterDirection(nil, isControlOnly: true))
+    }
+
+    func testKeyControlLetterCyclesSelection() {
+        XCTAssertEqual(SearchModeResolver.routeKey(controlLetter: .down), .cycleSelection(.down))
+    }
+
+    func testKeyMatchedShortcutWinsOverControlLetter() {
+        // With a ⌃ hold modifier, ⌃H is the hold+key form of the default `hideShowApp = H`.
+        XCTAssertEqual(SearchModeResolver.routeKey(controlLetter: .left, matchesShortcut: true), .passToShortcuts)
+    }
+
+    func testKeyMarkedTextBeatsControlLetter() {
+        XCTAssertEqual(SearchModeResolver.routeKey(hasMarkedText: true, controlLetter: .down), .passToField)
     }
 
     // MARK: - H. Key routing: text editing passes to the field (cmd+A/C/V/X, typed characters)

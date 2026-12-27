@@ -141,7 +141,7 @@ class PermissionsWindow: NSWindow {
     /// macOS 27 renamed the Accessibility list "Device Control and Data Access". The card keeps its first half: Grant
     /// lands the user on the list, so it only has to be recognizable there, and "Data Access" would promise more than
     /// AltTab uses. The translations are the first half of Apple's own, from the Privacy & Security pane.
-    private static func accessibilityPermissionName() -> String {
+    static func accessibilityPermissionName() -> String {
         if #available(macOS 27.3, *) { return PermissionGuide.permissionName }
         if #available(macOS 27.0, *) {
             return NSLocalizedString("Device Control", comment: "Name of the Accessibility permission since macOS 27: the first half of \"Device Control and Data Access\", as System Settings shows it")

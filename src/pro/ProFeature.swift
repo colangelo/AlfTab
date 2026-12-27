@@ -1,5 +1,17 @@
 import Foundation
 
+/// The fork build: `just install-fork` compiles with `ALTTAB_FORK`, which never runs the Sparkle updater
+/// (upstream's feed would replace the fork with the official app; new versions come only from
+/// `just install-fork`) and hides the feedback and update UI. Licensing and Pro features are upstream's. A `static let` rather
+/// than `#if` at each call site, so the upstream code after an early return does not warn as unreachable.
+enum ForkBuild {
+    #if ALTTAB_FORK
+    static let enabled = true
+    #else
+    static let enabled = false
+    #endif
+}
+
 /// Every Pro-gated capability, and the two questions the rest of the app asks about them: may this
 /// action proceed right now (`attemptUse`), and does this preference key currently hold a Pro value
 /// (`isStoredValuePro`). The gating data itself lives in `ProGatedPreferences`.

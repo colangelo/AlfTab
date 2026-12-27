@@ -203,6 +203,8 @@ class ControlsTab {
         "toggleFullscreenWindowShortcut": ATShortcut(Shortcut(keyEquivalent: "f")!, "toggleFullscreenWindowShortcut", .local, .down),
         "quitAppShortcut": ATShortcut(Shortcut(keyEquivalent: "q")!, "quitAppShortcut", .local, .down),
         "hideShowAppShortcut": ATShortcut(Shortcut(keyEquivalent: "h")!, "hideShowAppShortcut", .local, .down),
+        "openSettingsShortcut": ATShortcut(Shortcut(keyEquivalent: "⌘,")!, "openSettingsShortcut", .local, .down),
+        "ctrlCycleDown": ATShortcut(Shortcut(keyEquivalent: "⌃j")!, "ctrlCycleDown", .local, .down),
     ]
     static var shortcuts = defaultShortcuts
 

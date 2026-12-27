@@ -117,7 +117,42 @@ enum DismissalInput {
     }
 }
 
+/// ⌃ held when the hold modifier is released keeps the switcher open.
+enum ControlHold {
+    private static let lock = NSLock()
+    private static var latch = ControlHoldLatch()
+
+    /// From the event tap, in physical order (`ModifierReleaseLog`).
+    static func modifiersRecorded(_ flags: NSEvent.ModifierFlags) {
+        lock.lock(); defer { lock.unlock() }
+        latch.modifiersRecorded(controlDown: flags.contains(.control))
+    }
+
+    static func keyDownRecorded() {
+        lock.lock(); defer { lock.unlock() }
+        latch.keyDownRecorded()
+    }
+
+    /// Before the modifier change is handled: when it releases the hold modifier with a clean ⌃ down, the switcher
+    /// stays open, so the release that follows does nothing.
+    static func beforeModifierChange(_ modifiers: NSEvent.ModifierFlags) {
+        guard let session = SwitcherSession.current, !session.forceDoNothingOnRelease else { return }
+        let hold = (ControlsTab.shortcuts[Preferences.indexToName("holdShortcut", session.shortcutIndex)]?.shortcut.modifierFlags ?? [])
+            .intersection([.command, .option, .control, .shift])
+        guard !hold.isEmpty, !modifiers.contains(hold) else { return }
+        lock.lock()
+        let stays = latch.staysOpenAtRelease(controlDown: modifiers.contains(.control), alreadyStaysOpen: false,
+                                             holdUsesControl: hold.contains(.control))
+        lock.unlock()
+        if stays {
+            Logger.debug { "⌃ held at the release: the switcher stays open" }
+            session.forceDoNothingOnRelease = true
+        }
+    }
+}
+
 func handleModifierChange(_ modifiers: NSEvent.ModifierFlags, _ change: ModifierReleaseLog.ModifierChange) {
+    ControlHold.beforeModifierChange(modifiers)
     handleKeyboardEvent(nil, nil, nil, modifiers, false, modifier: change)
     ModifierReleaseLog.handled(change)
     KeyboardEventsTestable.drainHotkeys()

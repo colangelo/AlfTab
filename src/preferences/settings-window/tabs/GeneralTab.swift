@@ -37,11 +37,13 @@ class GeneralTab {
         table.addNewTable()
         table.addRow(language)
         table.addNewTable()
-        table.addRow(leftViews: [TableGroupView.makeText(NSLocalizedString("Updates policy", comment: ""))],
-            rightViews: [updatesPolicyDropdown!],
-            secondaryViews: [checkForUpdates],
-            secondaryViewsAlignment: .right,
-            secondaryViewsTopGap: 8)
+        if !ForkBuild.enabled {
+            table.addRow(leftViews: [TableGroupView.makeText(NSLocalizedString("Updates policy", comment: ""))],
+                rightViews: [updatesPolicyDropdown!],
+                secondaryViews: [checkForUpdates],
+                secondaryViewsAlignment: .right,
+                secondaryViewsTopGap: 8)
+        }
         table.addRow(crashPolicy)
         let exportButton = NSButton(title: NSLocalizedString("Export settings…", comment: ""), target: nil, action: nil)
         exportButton.onAction = { _ in exportSettings() }

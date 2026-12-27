@@ -1,6 +1,7 @@
 import Cocoa
 import notify
 import ScreenCaptureKit.SCShareableContent
+import UserNotifications
 
 // macOS has some privacy restrictions. The user needs to grant certain permissions, app by app, in System Preferences > Security & Privacy
 // There is no public API to observe permission changes. tccd posts the Darwin notification `com.apple.tcc.access.changed` right
@@ -49,10 +50,19 @@ class SystemPermissions {
     }
 
     private static func checkPermissions() {
+        let before = (AccessibilityPermission.status, ScreenRecordingPermission.status)
         let control = AccessibilityPermission.update()
         let checkedAt = ProcessInfo.processInfo.systemUptime
         let recording = ScreenRecordingPermission.update()
         var retry = permissionRetry.nextDelay(unknown: control == nil || recording == nil)
+        if preStartupPermissionsPassed {
+            if PermissionsArea.wasRevoked(before.0, AccessibilityPermission.status) {
+                PermissionRevokedNotice.post(PermissionsWindow.accessibilityPermissionName())
+            }
+            if PermissionsArea.wasRevoked(before.1, ScreenRecordingPermission.status) {
+                PermissionRevokedNotice.post(NSLocalizedString("Screen Recording", comment: ""))
+            }
+        }
         Logger.debug { "accessibility:\(AccessibilityPermission.status) screenRecording:\(ScreenRecordingPermission.status)" }
         if !preStartupPermissionsPassed {
             checkPermissionsPreStartup()
@@ -66,6 +76,7 @@ class SystemPermissions {
         if let retry { schedulePermissionCheck(after: retry) }
         DispatchQueue.main.async {
             Menubar.refreshPermissionCallout()
+            PermissionsTab.refresh()
             if PermissionsWindow.shared != nil {
                 PermissionsWindow.updatePermissionViews()
             }
@@ -400,5 +411,62 @@ class ScreenRecordingPermission {
             return nil
         }
         return result
+    }
+}
+
+/// Lets AltTab tell the user that a permission was turned off. Not a TCC permission, so it has no
+/// change notification: `PermissionsTab` re-reads it whenever the app becomes active.
+class NotificationsPermission {
+    static var status = PermissionStatus.notGranted
+    static var paneUrl: String { "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=\(App.bundleIdentifier)" }
+
+    static func update(_ then: (() -> Void)? = nil) {
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            let allowed = settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional
+            DispatchQueue.main.async {
+                status = allowed ? .granted : .notGranted
+                then?()
+            }
+        }
+    }
+
+    /// macOS asks only once; after that the choice lives in System Settings › Notifications.
+    static func request(_ then: @escaping () -> Void) {
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            guard settings.authorizationStatus == .notDetermined else {
+                DispatchQueue.main.async { NSWorkspace.shared.open(URL(string: paneUrl)!) }
+                return
+            }
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in update(then) }
+        }
+    }
+}
+
+/// The notice itself; clicking it opens Settings, where the Permissions section has the button to grant it again.
+class PermissionRevokedNotice: NSObject, UNUserNotificationCenterDelegate {
+    static let shared = PermissionRevokedNotice()
+
+    static func install() {
+        UNUserNotificationCenter.current().delegate = shared
+    }
+
+    static func post(_ permissionName: String) {
+        let content = UNMutableNotificationContent()
+        content.title = String(format: NSLocalizedString("%@ was turned off", comment: "Notification title; %@ is a permission name, e.g. Screen Recording"), permissionName)
+        content.body = NSLocalizedString("AltTab needs it to work fully. Click to grant it again in Settings › Permissions.", comment: "Notification body")
+        content.sound = .default
+        let request = UNNotificationRequest(identifier: "permission-revoked-\(permissionName)", content: content, trigger: nil)
+        UNUserNotificationCenter.current().add(request)
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .sound])
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        DispatchQueue.main.async { App.showSettingsWindow() }
+        completionHandler()
     }
 }

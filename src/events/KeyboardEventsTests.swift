@@ -323,6 +323,69 @@ final class KeyboardEventsUtilsTests: XCTestCase {
         XCTAssertEqual(ControlsTab.shortcutsActionsTriggered, ["nextWindowShortcut", "closeWindowShortcut", "holdShortcut"])
     }
 
+    // alt-down > tab-down > tab-up > cmd+comma-down (alt still held) > alt-up
+    func testOpenSettingsShortcutFiresWithTheHoldModifierStillDown() throws {
+        resetState()
+        ModifierFlags.current = [.option]
+        handleKeyboardEvent(nil, nil, nil, [.option], false)
+        handleKeyboardEvent(KeyboardEventsTestable.globalShortcutsIds["nextWindowShortcut"], .down, nil, nil, false)
+        handleKeyboardEvent(KeyboardEventsTestable.globalShortcutsIds["nextWindowShortcut"], .up, nil, nil, false)
+        ModifierFlags.current = [.option, .command]
+        handleKeyboardEvent(nil, nil, keycodeMap[","], [.option, .command], false)
+        XCTAssertEqual(ControlsTab.shortcutsActionsTriggered, ["nextWindowShortcut", "openSettingsShortcut"])
+    }
+
+    // alt-down > tab-down > ctrl+j-down (alt still held): ⌃J moves the selection outside search too
+    func testControlJMovesTheSelectionWithTheHoldModifierDown() throws {
+        resetState()
+        ModifierFlags.current = [.option]
+        handleKeyboardEvent(nil, nil, nil, [.option], false)
+        handleKeyboardEvent(KeyboardEventsTestable.globalShortcutsIds["nextWindowShortcut"], .down, nil, nil, false)
+        ModifierFlags.current = [.option, .control]
+        handleKeyboardEvent(nil, nil, keycodeMap["j"], [.option, .control], false)
+        XCTAssertEqual(ControlsTab.shortcutsActionsTriggered, ["nextWindowShortcut", "ctrlCycleDown"])
+    }
+
+    // alt-down > tab-down > tab-up > ctrl-down > alt-up: ⌃ held at the release keeps the switcher open
+    func testControlHeldWhenOptionIsReleasedKeepsTheSwitcherOpen() throws {
+        resetState()
+        ModifierFlags.current = [.option]
+        handleModifierChange([.option], ModifierReleaseLog.record([.option], timestamp: 1))
+        handleKeyboardEvent(KeyboardEventsTestable.globalShortcutsIds["nextWindowShortcut"], .down, nil, nil, false)
+        handleKeyboardEvent(KeyboardEventsTestable.globalShortcutsIds["nextWindowShortcut"], .up, nil, nil, false)
+        ModifierFlags.current = [.option, .control]
+        handleModifierChange([.option, .control], ModifierReleaseLog.record([.option, .control], timestamp: 2))
+        ModifierFlags.current = [.control]
+        handleModifierChange([.control], ModifierReleaseLog.record([.control], timestamp: 3))
+        XCTAssertEqual(ControlsTab.shortcutsActionsTriggered, ["nextWindowShortcut"])
+        XCTAssertNotNil(SwitcherSession.current)
+    }
+
+    // alt-down > tab-down > tab-up > ctrl-down > ctrl-up > alt-up: ⌃ let go first, so the release focuses as usual
+    func testControlReleasedBeforeOptionDoesNotKeepTheSwitcherOpen() throws {
+        resetState()
+        ModifierFlags.current = [.option]
+        handleModifierChange([.option], ModifierReleaseLog.record([.option], timestamp: 1))
+        handleKeyboardEvent(KeyboardEventsTestable.globalShortcutsIds["nextWindowShortcut"], .down, nil, nil, false)
+        handleKeyboardEvent(KeyboardEventsTestable.globalShortcutsIds["nextWindowShortcut"], .up, nil, nil, false)
+        ModifierFlags.current = [.option, .control]
+        handleModifierChange([.option, .control], ModifierReleaseLog.record([.option, .control], timestamp: 2))
+        ModifierFlags.current = [.option]
+        handleModifierChange([.option], ModifierReleaseLog.record([.option], timestamp: 3))
+        ModifierFlags.current = []
+        handleModifierChange([], ModifierReleaseLog.record([], timestamp: 4))
+        XCTAssertEqual(ControlsTab.shortcutsActionsTriggered, ["nextWindowShortcut", "holdShortcut"])
+    }
+
+    func testBareCommaDoesNotOpenSettings() throws {
+        resetState()
+        ModifierFlags.current = [.option]
+        handleKeyboardEvent(nil, nil, nil, [.option], false)
+        handleKeyboardEvent(KeyboardEventsTestable.globalShortcutsIds["nextWindowShortcut"], .down, nil, nil, false)
+        handleKeyboardEvent(nil, nil, keycodeMap[","], [.option], false)
+        XCTAssertEqual(ControlsTab.shortcutsActionsTriggered, ["nextWindowShortcut"])
+    }
+
     func testOnReleaseDoNothing() throws {
         resetState()
         Preferences.shortcutStyle = .doNothingOnRelease

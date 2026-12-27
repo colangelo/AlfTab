@@ -118,3 +118,29 @@ Coverage spans the grid, tile presentation and the actual AppKit panel.
   growth. `CoalescedWorkTests` covers published grid navigation and wrap. AltTab QA U-23 selects a tile
   whose row edge changed after a size switch and checks its displayed label frame. WL-25 compares drawn
   frames after multiline title changes, and DB-06 checks the icon style when switching shortcut slots.
+
+### G. Scrolling a tile into view
+`scrollOriginToReveal(target, in: visible)` is the clip-view origin a smooth keyboard move animates to: nil when
+the tile is fully visible; otherwise the least vertical travel (a tile below lands on the bottom edge, one above on
+the top edge); a tile taller than the view is aligned by its top; the horizontal offset is kept.
+- **testRevealReturnsNilWhenTheTileIsAlreadyFullyVisible**
+- **testRevealScrollsDownJustEnoughForATileBelowTheView**
+- **testRevealScrollsUpToATileAboveTheView**
+- **testRevealAlignsTheTopOfATileTallerThanTheView**
+- **testRevealKeepsTheHorizontalOffset**
+
+### H. How long a smooth move lasts
+`SmoothMoveTiming` (Settings › Appearance › Animations…: one step 280 ms, a full view 720 ms by default). A one-row
+or one-tile move takes `step`; a longer one takes `fullView` per view travelled (its height up or down, its width
+sideways; the larger share wins), never under `step` and capped at 1.1 × `fullView`, so a wrap from the last row to
+the first is slow enough to perceive. The stored milliseconds are clamped to the slider ranges (100–600, 200–1500).
+The scroll and the highlight slide share the duration (the longer of their two travels), so they move together.
+- **testOneRowAndOneTileMovesTakeTheStepDuration**
+- **testALongMoveLastsLongerThanAShortOne**
+- **testAFullViewMoveTakesTheFullViewDuration**
+- **testSidewaysTravelIsMeasuredAgainstTheViewWidth**
+- **testTheLargerShareOfTheViewSetsTheDuration**
+- **testAWrapAcrossAVeryTallGridIsCapped**
+- **testDirectionDoesNotMatter**
+- **testAStepLongerThanTheFullViewDurationStillHolds**
+- **testStoredTimingIsClampedToTheSliderRanges**

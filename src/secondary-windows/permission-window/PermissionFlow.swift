@@ -82,3 +82,48 @@ enum PermissionFlow {
         return isComplete(accessibility: accessibility, screenRecording: screenRecording) ? .close : .grant
     }
 }
+
+/// Settings › Permissions: one row per permission AltTab checks, showing whether it is
+/// required or nice to have, its live status, and the one action that helps. Accessibility is required; Screen
+/// Recording is nice to have (without it windows show as app icons). Pure, so the mapping is unit-tested.
+enum PermissionsArea {
+    enum Need: Equatable {
+        case required
+        case niceToHave
+    }
+
+    enum Badge: Equatable {
+        case allowed
+        /// Not allowed and AltTab can't work without it.
+        case missingRequired
+        /// Not allowed; AltTab works with less.
+        case missingNiceToHave
+        /// The user chose to run without it (Screen Recording only).
+        case skipped
+    }
+
+    enum Action: Equatable {
+        /// Show macOS's prompt, or its pane once AltTab is already listed there (`promptOrOpenPane`).
+        case grant
+        /// Already allowed: open the pane, to review or turn it off.
+        case openSettings
+    }
+
+    struct Row: Equatable {
+        let badge: Badge
+        let action: Action
+    }
+
+    /// A permission that was allowed and no longer is. Skipping Screen Recording is the user's own choice, not a revoke.
+    static func wasRevoked(_ before: PermissionStatus, _ after: PermissionStatus) -> Bool {
+        before == .granted && after == .notGranted
+    }
+
+    static func row(_ status: PermissionStatus, need: Need) -> Row {
+        switch status {
+            case .granted: return Row(badge: .allowed, action: .openSettings)
+            case .skipped: return Row(badge: .skipped, action: .grant)
+            case .notGranted: return Row(badge: need == .required ? .missingRequired : .missingNiceToHave, action: .grant)
+        }
+    }
+}

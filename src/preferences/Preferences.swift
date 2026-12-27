@@ -16,6 +16,7 @@ class Preferences {
             "quitAppShortcut": defaultShortcut("Q"),
             "hideShowAppShortcut": defaultShortcut("H"),
             "searchShortcut": defaultShortcut("S"),
+            "openSettingsShortcut": defaultShortcut("⌘,"),
             "showSearchHint": "true",
             "arrowKeysEnabled": "true",
             "vimKeysEnabled": "false",
@@ -31,6 +32,16 @@ class Preferences {
             "showTitles": ShowTitlesPreference.windowTitle.indexAsString,
             "fadeOutAnimation": "false",
             "previewFadeInAnimation": "true",
+            "smoothSelectionMove": "true",
+            "smoothMoveStepMs": "280",
+            "smoothMoveFullViewMs": "720",
+            "highlightUseAccentColor": "true",
+            "highlightColor": "#64D2FF",
+            "highlightBorderWidth": "3",
+            "highlightFill": "20",
+            "highlightGlow": "0",
+            "highlightGlass": "false",
+            "highlightDimOthers": "0",
             "startAtLogin": "true",
             "menubarIcon": MenubarIconPreference.defaultIcon.indexAsString,
             "menubarIconShown": "true",
@@ -83,6 +94,7 @@ class Preferences {
     static let staticShortcutKeys = [
         "focusWindowShortcut", "previousWindowShortcut", "cancelShortcut", "closeWindowShortcut",
         "minDeminWindowShortcut", "toggleFullscreenWindowShortcut", "quitAppShortcut", "hideShowAppShortcut", "searchShortcut",
+        "openSettingsShortcut",
     ]
     static let emptyShortcut = Shortcut(code: .none, modifierFlags: [], characters: nil, charactersIgnoringModifiers: nil)
     private static let shortcutStorageStringField = "string"
@@ -101,6 +113,7 @@ class Preferences {
     static var quitAppShortcut: Shortcut? { CachedUserDefaults.shortcut("quitAppShortcut") }
     static var hideShowAppShortcut: Shortcut? { CachedUserDefaults.shortcut("hideShowAppShortcut") }
     static var searchShortcut: Shortcut? { CachedUserDefaults.shortcut("searchShortcut") }
+    static var openSettingsShortcut: Shortcut? { CachedUserDefaults.shortcut("openSettingsShortcut") }
     static var arrowKeysEnabled: Bool { CachedUserDefaults.bool("arrowKeysEnabled") }
     static var vimKeysEnabled: Bool { CachedUserDefaults.bool("vimKeysEnabled") }
     static var mouseHoverEnabled: Bool { CachedUserDefaults.bool("mouseHoverEnabled") }
@@ -111,6 +124,19 @@ class Preferences {
     static var windowDisplayDelay: DispatchTimeInterval { DispatchTimeInterval.milliseconds(windowDisplayDelayInMs) }
     static var fadeOutAnimation: Bool { CachedUserDefaults.bool("fadeOutAnimation") }
     static var previewFadeInAnimation: Bool { CachedUserDefaults.bool("previewFadeInAnimation") }
+    static var smoothSelectionMove: Bool { CachedUserDefaults.bool("smoothSelectionMove") }
+    static var smoothMoveTiming: SmoothMoveTiming {
+        SmoothMoveTiming.from(stepMs: CachedUserDefaults.int("smoothMoveStepMs"), fullViewMs: CachedUserDefaults.int("smoothMoveFullViewMs"))
+    }
+    static var highlightUsesAccentColor: Bool { CachedUserDefaults.bool("highlightUseAccentColor") }
+    static var highlightStyle: HighlightStyle {
+        HighlightStyle.from(color: highlightUsesAccentColor ? "" : CachedUserDefaults.string("highlightColor"),
+                            borderWidth: CachedUserDefaults.int("highlightBorderWidth"),
+                            fillPercent: CachedUserDefaults.int("highlightFill"),
+                            glowPercent: CachedUserDefaults.int("highlightGlow"),
+                            glass: CachedUserDefaults.bool("highlightGlass"),
+                            dimPercent: CachedUserDefaults.int("highlightDimOthers"))
+    }
     static var hideSpaceNumberLabels: Bool { CachedUserDefaults.bool("hideSpaceNumberLabels") }
     static var hideStatusIcons: Bool { CachedUserDefaults.bool("hideStatusIcons") }
     static var startAtLogin: Bool { CachedUserDefaults.bool("startAtLogin") }
@@ -493,6 +519,10 @@ class CachedUserDefaults {
 
     static func bool(_ key: String) -> Bool {
         return getThenConvertOrReset(key, { s in Bool(s) })
+    }
+
+    static func string(_ key: String) -> String {
+        return getThenConvertOrReset(key, { s in s })
     }
 
     static func macroPref<A>(_ key: String, _ macroPreferences: [A]) -> A {

@@ -1,6 +1,9 @@
 /* No comment provided by engineer. */
 "%@ now has a Pro tier" = "%@ now has a Pro tier";
 
+/* Notification title; %@ is a permission name, e.g. Screen Recording */
+"%@ was turned off" = "%@ was turned off";
+
 /* No comment provided by engineer. */
 "%@ — last seen %@" = "%1$@ — last seen %2$@";
 
@@ -117,6 +120,8 @@
 
 /* Permission guide */
 "AltTab needs access to all apps to switch between their windows." = "AltTab needs access to all apps to switch between their windows.";
+/* Notification body */
+"AltTab needs it to work fully. Click to grant it again in Settings › Permissions." = "AltTab needs it to work fully. Click to grant it again in Settings › Permissions.";
 
 /* No comment provided by engineer. */
 "AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:" = "AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:";
@@ -208,6 +213,9 @@
 /* No comment provided by engineer. */
 "Automatic activation failed" = "Automatic activation failed";
 
+/* No comment provided by engineer. */
+"Border thickness" = "Border thickness";
+
 /* Illustration: window.breakfast */
 "Breakfast" = "Breakfast";
 
@@ -258,6 +266,9 @@
 
 /* No comment provided by engineer. */
 "Close window" = "Close window";
+
+/* No comment provided by engineer. */
+"Color" = "Color";
 
 /* No comment provided by engineer. */
 "Conflicting shortcut" = "Conflicting shortcut";
@@ -322,6 +333,9 @@
 /* Name of the Accessibility permission since macOS 27: the first half of \"Device Control and Data Access\", as System Settings shows it */
 "Device Control" = "Device Control";
 
+/* No comment provided by engineer. */
+"Dim the other windows" = "Dim the other windows";
+
 /* Illustration: window.dinner */
 "Dinner" = "Dinner";
 
@@ -348,6 +362,12 @@
 
 /* No comment provided by engineer. */
 "Don’t send" = "Don’t send";
+
+/* No comment provided by engineer. */
+"Duration of a full-screen move" = "Duration of a full-screen move";
+
+/* No comment provided by engineer. */
+"Duration of a one-step move" = "Duration of a one-step move";
 
 /* Illustration: comparison.during */
 "During your trial" = "During your trial";
@@ -387,6 +407,9 @@
 
 /* No comment provided by engineer. */
 "Feature" = "Feature";
+
+/* No comment provided by engineer. */
+"Fill" = "Fill";
 
 /* No comment provided by engineer. */
 "Filtering" = "Filtering";
@@ -434,6 +457,12 @@
 "Give your previews more room" = "Give your previews more room";
 
 /* No comment provided by engineer. */
+"Glass" = "Glass";
+
+/* No comment provided by engineer. */
+"Glow" = "Glow";
+
+/* No comment provided by engineer. */
 "Go back" = "Go back";
 
 /* Menubar callout button
@@ -466,6 +495,9 @@
 
 /* No comment provided by engineer. */
 "Hide/Show app" = "Hide/Show app";
+
+/* No comment provided by engineer. */
+"Highlight" = "Highlight";
 
 /* No comment provided by engineer. */
 "Hold" = "Hold";
@@ -523,6 +555,9 @@
 
 /* No comment provided by engineer. */
 "Later" = "Later";
+
+/* No comment provided by engineer. */
+"Lets AltTab tell you when one of its permissions is turned off." = "Lets AltTab tell you when one of its permissions is turned off.";
 
 /* No comment provided by engineer. */
 "License doesn't cover this version" = "License doesn't cover this version";
@@ -588,6 +623,9 @@
 "Next" = "Next";
 
 /* No comment provided by engineer. */
+"Nice to have" = "Nice to have";
+
+/* No comment provided by engineer. */
 "No response from server." = "No response from server.";
 
 /* No comment provided by engineer. */
@@ -599,6 +637,9 @@
 /* No comment provided by engineer. */
 "Non-visible Spaces" = "Non-visible Spaces";
 
+/* No comment provided by engineer. */
+"Not allowed" = "Not allowed";
+
 /* Dismiss the one-time late Pro reminder */
 "Not now" = "Not now";
 
@@ -607,6 +648,9 @@
 
 /* Illustration: window.checklist */
 "Notes — List" = "Notes — List";
+
+/* No comment provided by engineer. */
+"Notifications" = "Notifications";
 
 /* No comment provided by engineer. */
 "OK" = "OK";
@@ -619,6 +663,12 @@
 
 /* No comment provided by engineer. */
 "Only on different screen" = "Only on different screen";
+
+/* No comment provided by engineer. */
+"Open Settings" = "Open Settings";
+
+/* No comment provided by engineer. */
+"Open System Settings" = "Open System Settings";
 
 /* No comment provided by engineer. */
 "Open Trackpad Settings…" = "Open Trackpad Settings…";
@@ -637,6 +687,9 @@
 
 /* No comment provided by engineer. */
 "Paste your license key:" = "Paste your license key:";
+
+/* No comment provided by engineer. */
+"Permissions" = "Permissions";
 
 /* Illustration: window.photos */
 "Photos" = "Photos";
@@ -721,6 +774,12 @@
 
 /* No comment provided by engineer. */
 "Report on current version" = "Report on current version";
+
+/* No comment provided by engineer. */
+"Required" = "Required";
+
+/* No comment provided by engineer. */
+"Required permissions let AltTab work at all; nice-to-have ones add features. The status updates as soon as you change it in System Settings." = "Required permissions let AltTab work at all; nice-to-have ones add features. The status updates as soon as you change it in System Settings.";
 
 /* No comment provided by engineer. */
 "Reset settings and restart" = "Reset settings and restart";
@@ -875,6 +934,9 @@
 /* No comment provided by engineer. */
 "Small" = "Small";
 
+/* No comment provided by engineer. */
+"Smooth selection movement" = "Smooth selection movement";
+
 /* Illustration: page.recipe2 */
 "Something good." = "Something good.";
 
@@ -1021,6 +1083,9 @@
 
 /* No comment provided by engineer. */
 "Use App Icons" = "Use App Icons";
+
+/* No comment provided by engineer. */
+"Use the system accent color" = "Use the system accent color";
 
 /* No comment provided by engineer. */
 "Use Titles" = "Use Titles";

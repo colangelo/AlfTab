@@ -1,4 +1,5 @@
 "%@ now has a Pro tier" = "%@ heeft nu een Pro-versie";
+"%@ was turned off" = "%@ is uitgeschakeld";
 "%@ — last seen %@" = "%1$@ — laatst gezien %2$@";
 "12 windows to browse" = "12 vensters doorzoeken";
 "2 matching windows" = "2 passende vensters";
@@ -31,14 +32,18 @@
 "All Windows" = "Alle vensters";
 "Allowed" = "Toegestaan";
 "Alphabetical Order" = "Alfabetische volgorde";
+"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "AltTab kon geen toegang krijgen tot het toetsenbord of de muis. Je kunt het opnieuw proberen of AltTab afsluiten.";
+"AltTab couldn’t start." = "AltTab kon niet starten.";
 "AltTab crashed last time you used it. Sending a crash report will help get the issue fixed" = "AltTab is de vorige keer gecrasht. Door een crashrapport te versturen help je het probleem op te lossen";
 "AltTab doesn’t support app-specific access. Click %@" = "AltTab ondersteunt geen toegang die beperkt is tot bepaalde apps\nKlik op %@";
 "AltTab is ready" = "AltTab is klaar";
 "AltTab is running without Screen Recording permissions. %@ won’t show." = "AltTab werkt zonder toegang voor Schermopname. %@ worden niet weergegeven.";
 "AltTab needs access to all apps to switch between their windows." = "AltTab heeft toegang tot alle apps nodig om tussen hun vensters te wisselen.";
+"AltTab needs it to work fully. Click to grant it again in Settings › Permissions." = "AltTab heeft dit nodig om volledig te werken. Klik om het opnieuw toe te staan in Instellingen › Toestemmingen.";
 "AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:" = "Het voorkeurenbestand van AltTab is een symbolische koppeling. macOS ondersteunt geen symbolische koppelingen voor voorkeuren. Gebruik hier een geldig bestand in plaats van een symbolische koppeling:";
 "AltTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:" = "Het voorkeurenbestand van AltTab is niet beschrijfbaar voor je account. Herstel hier de eigenaar en de rechten van het bestand:";
 "AltTab Pro" = "AltTab Pro";
+"AltTab Pro is still here" = "AltTab Pro is er nog steeds";
 "AltTab requires some permissions" = "AltTab heeft enkele toestemmingen nodig";
 "AltTab requires this permission to focus windows for you." = "AltTab heeft deze toestemming nodig om vensters voor je naar voren te halen.";
 "AltTab requires this permission to show you pictures of each window." = "AltTab heeft deze toestemming nodig om je een afbeelding van elk venster te tonen.";
@@ -65,6 +70,7 @@
 "Auto Size — larger previews with few windows, more at once with many" = "Automatische grootte — grotere voorvertoningen bij weinig vensters, meer tegelijk bij veel";
 "Auto-install updates periodically" = "Updates regelmatig automatisch installeren";
 "Automatic activation failed" = "Automatische activering mislukt";
+"Border thickness" = "Randdikte";
 "Breakfast" = "Ontbijt";
 "Brief description of the bug" = "Korte beschrijving van de bug";
 "Brief description of the change" = "Korte beschrijving van de wijziging";
@@ -82,6 +88,7 @@
 "Click %@" = "Klik op %@";
 "Close" = "Sluit";
 "Close window" = "Venster sluiten";
+"Color" = "Kleur";
 "Conflicting shortcut" = "Conflicterende sneltoets";
 "Continue" = "Doorgaan";
 "Continue without thumbnails" = "Ga door zonder miniaturen";
@@ -103,6 +110,7 @@
 "Deactivation was rejected by the server." = "De deactivering is door de server geweigerd.";
 "Debug Logs" = "Foutopsporingslogboeken";
 "Device Control" = "Apparaatbeheer";
+"Dim the other windows" = "Andere vensters dimmen";
 "Dinner" = "Avondeten";
 "Disabled" = "Uitgeschakeld";
 "Do Not Move" = "Niet verplaatsen";
@@ -112,6 +120,8 @@
 "Done" = "Klaar";
 "Don’t check for updates periodically" = "Niet regelmatig op updates controleren";
 "Don’t send" = "Niet versturen";
+"Duration of a full-screen move" = "Duur van een beweging over het hele scherm";
+"Duration of a one-step move" = "Duur van een beweging van één stap";
 "During your trial" = "Tijdens je proefperiode";
 "e.g. com.example.app" = "bijv. com.example.app";
 "e.g. Debug" = "bijv. Debug";
@@ -125,6 +135,7 @@
 "Fade out animation of Switcher" = "Fade-out-animatie van wisselaar";
 "Failed to import settings" = "Importeren van instellingen mislukt";
 "Feature" = "Functie";
+"Fill" = "Vulling";
 "Filtering" = "Filteren";
 "Find a window by typing" = "Vind een venster door te typen";
 "Fixed size" = "Vaste grootte";
@@ -140,6 +151,8 @@
 "Get Pro to keep these features" = "Neem Pro om deze functies te behouden";
 "Give different groups of windows their own shortcuts." = "Geef verschillende groepen vensters hun eigen sneltoetsen.";
 "Give your previews more room" = "Meer ruimte voor je voorvertoningen";
+"Glass" = "Glas";
+"Glow" = "Gloed";
 "Go back" = "Terug";
 "Grant permission" = "Toegang verlenen";
 "Group apps" = "Apps groeperen";
@@ -151,6 +164,7 @@
 "Hide status icons" = "Statussymbolen verbergen";
 "Hide windows" = "Vensters verbergen";
 "Hide/Show app" = "Verberg/Toon app";
+"Highlight" = "Markering";
 "Hold" = "Vasthouden";
 "hold" = "vasthouden";
 "I can move myself to the Applications folder if you'd like." = "Ik kan mezelf naar de map Programma's verplaatsen als je dat wilt.";
@@ -170,6 +184,7 @@
 "Language Change" = "Taalwijziging";
 "Large" = "Groot";
 "Later" = "Later";
+"Lets AltTab tell you when one of its permissions is turned off." = "Laat AltTab je laten weten wanneer een van zijn toestemmingen wordt uitgeschakeld.";
 "License doesn't cover this version" = "Licentie geldt niet voor deze versie";
 "License will remain valid and usable to activate AltTab on any machine" = "De licentie blijft geldig en bruikbaar om AltTab op elk apparaat te activeren";
 "Light" = "Licht";
@@ -191,22 +206,29 @@
 "Never" = "Nooit";
 "Never send crash reports" = "Nooit crashrapporten versturen";
 "Next" = "Hierna";
+"Nice to have" = "Optioneel";
 "No response from server." = "Geen reactie van de server.";
 "No Window" = "Geen venster";
 "Non-active apps" = "Niet-actieve apps";
 "Non-visible Spaces" = "Niet-zichtbare Spaces";
+"Not allowed" = "Niet toegestaan";
+"Not now" = "Niet nu";
 "Notes" = "Notities";
 "Notes — List" = "Notities — Lijst";
+"Notifications" = "Berichtgeving";
 "OK" = "OK";
 "One-time purchase" = "Eenmalige aankoop";
 "Only 1 shortcut" = "Slechts 1 sneltoets";
 "Only on different screen" = "Alleen op een ander scherm";
+"Open Settings" = "Open instellingen";
+"Open System Settings" = "Open Systeeminstellingen";
 "Open Trackpad Settings…" = "Open Trackpad-instellingen…";
 "Order windows by" = "Vensters rangschikken op";
 "Ordering & Grouping" = "Volgorde en groepering";
 "Overridden in Shortcut:" = "Overschreven in Sneltoets:";
 "Override System Protections" = "Opheffing systeembeveiligingen";
 "Paste your license key:" = "Plak je licentiesleutel:";
+"Permissions" = "Toestemmingen";
 "Photos" = "Foto’s";
 "Pick a machine to deactivate so you can activate here." = "Kies een apparaat om te deactiveren zodat je hier kunt activeren.";
 "Please drag AltTab into the Applications folder manually." = "Sleep AltTab handmatig naar de map Programma's.";
@@ -235,6 +257,8 @@
 "Remember my choice" = "Onthoud mijn keuze";
 "Report a bug" = "Een bug melden";
 "Report on current version" = "Rapporteren over huidige versie";
+"Required" = "Vereist";
+"Required permissions let AltTab work at all; nice-to-have ones add features. The status updates as soon as you change it in System Settings." = "Zonder vereiste toestemmingen werkt AltTab niet; optionele voegen functies toe. De status wordt bijgewerkt zodra je hem in Systeeminstellingen wijzigt.";
 "Reset settings and restart" = "Instellingen herstellen en herstarten";
 "Restart Now" = "Herstart nu";
 "Safari — Food" = "Safari — Eten";
@@ -245,6 +269,7 @@
 "Screen showing AltTab" = "Scherm dat AltTab toont";
 "Search" = "Zoeken";
 "Search — find a window by typing" = "Zoeken — vind een venster door te typen";
+"Search, extra shortcuts and App Icons are a one-time purchase away." = "Zoeken, extra sneltoetsen en appiconen zijn beschikbaar met een eenmalige aankoop.";
 "Searches started during your trial: %@" = "Gestarte zoekopdrachten tijdens je proefperiode: %@";
 "See your windows in a compact list" = "Bekijk je vensters in een compacte lijst";
 "Select %1$@ then click %2$@" = "Selecteer %1$@ en klik op %2$@";
@@ -285,6 +310,7 @@
 "Size" = "Grootte";
 "Skipped" = "Overgeslagen";
 "Small" = "Klein";
+"Smooth selection movement" = "Vloeiende selectiebeweging";
 "Something good." = "Iets lekkers.";
 "Source code" = "Broncode";
 "Space Order" = "Volgorde van Spaces";
@@ -319,6 +345,7 @@
 "Trip checklist" = "Reislijst";
 "Trip list" = "Reislijst";
 "Try a different window style" = "Probeer een andere vensterstijl";
+"Try again" = "Opnieuw proberen";
 "Try all four Pro features." = "Probeer alle vier de Pro-functies.";
 "Try it right now" = "Probeer het nu";
 "Unassign existing shortcut and continue" = "Bestaande sneltoets vrijmaken en doorgaan";
@@ -333,6 +360,7 @@
 "Updates policy" = "Updatebeleid";
 "Usage" = "Gebruik";
 "Use App Icons" = "App-symbolen gebruiken";
+"Use the system accent color" = "Accentkleur van systeem gebruiken";
 "Use Titles" = "Titels gebruiken";
 "Version" = "Versie";
 "View existing discussions" = "Bekijk bestaande discussies";
@@ -367,20 +395,8 @@
 "You may need to disable some conflicting system gestures" = "Mogelijk moet je enkele conflicterende systeemgebaren uitschakelen";
 "You reached for AltTab Pro this week" = "Je greep deze week naar AltTab Pro";
 "You're running v%1$@. v%2$@ is available. The bug you're seeing may already be fixed — please update first and check before reporting." = "Je gebruikt v%1$@. v%2$@ is beschikbaar. De bug die je ziet is mogelijk al verholpen — werk eerst bij en controleer voordat je rapporteert.";
+"You've used AltTab %@ times over the last %d months." = "Je hebt AltTab de afgelopen %2$d maanden %1$@ keer gebruikt.";
 "Your AltTab Pro trial has ended" = "Je proefperiode van AltTab Pro is afgelopen";
 "Your feedback will be submitted as a public GitHub issue." = "Je feedback wordt ingediend als openbare GitHub-issue.";
 "Your Pro trial starts when AltTab is ready" = "Je Pro-proefperiode begint zodra AltTab klaar is";
 "Your settings reset every time AltTab restarts." = "Je instellingen worden bij elke herstart van AltTab teruggezet.";
-
-/* Startup recovery */
-"AltTab couldn’t start." = "AltTab kon niet starten.";
-
-/* Startup recovery */
-"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "AltTab kon geen toegang krijgen tot het toetsenbord of de muis. Je kunt het opnieuw proberen of AltTab afsluiten.";
-
-/* Startup recovery */
-"Try again" = "Opnieuw proberen";
-"AltTab Pro is still here" = "AltTab Pro is er nog steeds";
-"Not now" = "Niet nu";
-"Search, extra shortcuts and App Icons are a one-time purchase away." = "Zoeken, extra sneltoetsen en appiconen zijn beschikbaar met een eenmalige aankoop.";
-"You've used AltTab %@ times over the last %d months." = "Je hebt AltTab de afgelopen %2$d maanden %1$@ keer gebruikt.";

@@ -582,6 +582,7 @@ class SettingsWindow: NSWindow {
             SettingsSectionDefinition(id: "controls", title: NSLocalizedString("Controls", comment: ""), symbol: .command, builder: ControlsTab.initTab, registerDynamicSearchContent: ControlsTab.registerSidebarRowsSearchContent),
             SettingsSectionDefinition(id: "general", title: NSLocalizedString("General", comment: ""), symbol: .gearshape, builder: GeneralTab.initTab, registerDynamicSearchContent: nil),
             SettingsSectionDefinition(id: "exceptions", title: NSLocalizedString("Exceptions", comment: ""), symbol: .handRaised, builder: ExceptionsTab.initTab, registerDynamicSearchContent: ExceptionsTab.registerSidebarRowsSearchContent),
+            SettingsSectionDefinition(id: "permissions", title: NSLocalizedString("Permissions", comment: ""), symbol: .accessibility, builder: PermissionsTab.initTab, registerDynamicSearchContent: nil),
         ]
     }
 
@@ -957,6 +958,7 @@ class SettingsWindow: NSWindow {
         guard let action = button.action else { return nil }
         if action == #selector(AppearanceTab.showCustomizeStyleSheet) { return AppearanceTab.customizeStyleSheet }
         if action == #selector(AppearanceTab.showAnimationsSheet) { return AppearanceTab.animationsSheet }
+        if action == #selector(AppearanceTab.showHighlightSheet) { return AppearanceTab.highlightSheet }
         if action == #selector(ControlsTab.showShortcutsSettings) { return ControlsTab.shortcutsWhenActiveSheet }
         if action == #selector(ControlsTab.showAdditionalControlsSettings) { return ControlsTab.additionalControlsSheet }
         return nil
@@ -1184,7 +1186,10 @@ class SettingsWindow: NSWindow {
         guard isVisible else { return }
         sectionsDocumentView.layoutSubtreeIfNeeded()
         let anchorFrame = section.anchor.convert(section.anchor.bounds, to: sectionsDocumentView)
-        let targetY = max(anchorFrame.minY - Self.sectionScrollTopPadding, 0)
+        // Never past the end of the page: the last section, when short, would otherwise sit alone at the top over
+        // empty space, unlike every other section.
+        let maxY = max(sectionsDocumentView.frame.height - rightScrollView.contentView.bounds.height, 0)
+        let targetY = min(max(anchorFrame.minY - Self.sectionScrollTopPadding, 0), maxY)
         isProgrammaticScrollInProgress = true
         defer { isProgrammaticScrollInProgress = false }
         rightScrollView.contentView.scroll(to: NSPoint(x: 0, y: targetY))
@@ -1277,6 +1282,7 @@ extension SettingsWindow: NSWindowDelegate {
             ControlsTab.cleanup()
             GeneralTab.cleanup()
             ExceptionsTab.cleanup()
+        PermissionsTab.cleanup()
             UpgradeTab.cleanup()
             SettingsWindow.shared = nil
         }
@@ -1352,6 +1358,7 @@ extension SettingsWindow {
         ControlsTab.cleanup()
         GeneralTab.cleanup()
         ExceptionsTab.cleanup()
+        PermissionsTab.cleanup()
         UpgradeTab.cleanup()
         shared = nil
     }

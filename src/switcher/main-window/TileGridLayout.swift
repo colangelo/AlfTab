@@ -198,4 +198,43 @@ enum TileGridLayout {
         return nil
     }
 
+    /// The clip-view origin that brings `target` fully into `visible` with the least vertical travel, or nil when
+    /// it is already fully visible. Vertical only: the grid scrolls up and down. A tile taller than the view is
+    /// aligned by its top.
+    static func scrollOriginToReveal(_ target: CGRect, in visible: CGRect) -> CGPoint? {
+        let tallerThanView = target.height > visible.height
+        if target.minY < visible.minY || (tallerThanView && target.minY != visible.minY) { return CGPoint(x: visible.minX, y: target.minY) }
+        if tallerThanView { return nil }
+        if target.maxY > visible.maxY { return CGPoint(x: visible.minX, y: target.maxY - visible.height) }
+        return nil
+    }
+
+}
+
+/// How long a smooth keyboard move lasts (Settings › Appearance › Animations…). A one-tile or one-row move takes
+/// `step`: long enough for the eye to follow, short enough that a held key still feels immediate. A longer move takes
+/// `fullView` per view travelled (a view's height up or down, its width sideways), so a wrap from the last row to the
+/// first is slow enough to perceive, capped a little above `fullView`.
+struct SmoothMoveTiming: Equatable {
+    var step: TimeInterval
+    var fullView: TimeInterval
+
+    static let defaults = SmoothMoveTiming(step: 0.28, fullView: 0.72)
+    static let stepRangeMs = 100...600
+    static let fullViewRangeMs = 200...1500
+
+    static func from(stepMs: Int, fullViewMs: Int) -> SmoothMoveTiming {
+        let clamp = { (value: Int, range: ClosedRange<Int>) in TimeInterval(min(max(value, range.lowerBound), range.upperBound)) / 1000 }
+        return SmoothMoveTiming(step: clamp(stepMs, stepRangeMs), fullView: clamp(fullViewMs, fullViewRangeMs))
+    }
+
+    var maxDuration: TimeInterval { max(step, fullView * 1.1) }
+
+    /// The duration for a `travel` in a view of `viewSize`: the larger of its vertical and horizontal share sets it.
+    func duration(travel: CGVector, viewSize: CGSize) -> TimeInterval {
+        let down = viewSize.height > 0 ? abs(travel.dy) / viewSize.height : 0
+        let across = viewSize.width > 0 ? abs(travel.dx) / viewSize.width : 0
+        let proportional = fullView * TimeInterval(max(down, across))
+        return min(max(proportional, step), maxDuration)
+    }
 }

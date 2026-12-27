@@ -1,4 +1,5 @@
 "%@ now has a Pro tier" = "%@ har nu en Pro-nivå";
+"%@ was turned off" = "%@ har stängts av";
 "%@ — last seen %@" = "%1$@ — senast sedd %2$@";
 "12 windows to browse" = "12 fönster att bläddra i";
 "2 matching windows" = "2 matchande fönster";
@@ -31,14 +32,18 @@
 "All Windows" = "Alla fönster";
 "Allowed" = "Tillåten";
 "Alphabetical Order" = "Alfabetisk ordning";
+"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "AltTab kunde inte komma åt tangentbordet eller musen. Du kan försöka igen eller avsluta AltTab.";
+"AltTab couldn’t start." = "AltTab kunde inte starta.";
 "AltTab crashed last time you used it. Sending a crash report will help get the issue fixed" = "AltTab kraschade förra gången du använde den. Att skicka en kraschrapport hjälper till att åtgärda problemet";
 "AltTab doesn’t support app-specific access. Click %@" = "AltTab stöder inte åtkomst begränsad till enskilda appar\nKlicka på %@";
 "AltTab is ready" = "AltTab är redo";
 "AltTab is running without Screen Recording permissions. %@ won’t show." = "AltTab körs utan behörighet för Skärminspelning. %@ visas inte.";
 "AltTab needs access to all apps to switch between their windows." = "AltTab behöver åtkomst till alla appar för att växla mellan deras fönster.";
+"AltTab needs it to work fully. Click to grant it again in Settings › Permissions." = "AltTab behöver den för att fungera fullt ut. Klicka för att tillåta den igen i Inställningar › Behörigheter.";
 "AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:" = "AltTabs inställningsfil är en symbolisk länk. macOS stöder inte symboliska länkar för inställningar. Använd en giltig fil i stället för en symbolisk länk här:";
 "AltTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:" = "AltTabs inställningsfil går inte att skriva till med ditt konto. Korrigera filens ägare och behörigheter här:";
 "AltTab Pro" = "AltTab Pro";
+"AltTab Pro is still here" = "AltTab Pro finns fortfarande här";
 "AltTab requires some permissions" = "AltTab behöver några behörigheter";
 "AltTab requires this permission to focus windows for you." = "AltTab behöver den här behörigheten för att ta fram fönster åt dig.";
 "AltTab requires this permission to show you pictures of each window." = "AltTab behöver den här behörigheten för att visa en bild av varje fönster.";
@@ -65,6 +70,7 @@
 "Auto Size — larger previews with few windows, more at once with many" = "Automatisk storlek — större förhandsvisningar med få fönster, fler åt gången med många";
 "Auto-install updates periodically" = "Installera uppdateringar automatiskt regelbundet";
 "Automatic activation failed" = "Automatisk aktivering misslyckades";
+"Border thickness" = "Ramtjocklek";
 "Breakfast" = "Frukost";
 "Brief description of the bug" = "Kort beskrivning av felet";
 "Brief description of the change" = "Kort beskrivning av ändringen";
@@ -82,6 +88,7 @@
 "Click %@" = "Klicka på %@";
 "Close" = "Stäng";
 "Close window" = "Stäng fönster";
+"Color" = "Färg";
 "Conflicting shortcut" = "Kortkommando i konflikt";
 "Continue" = "Fortsätt";
 "Continue without thumbnails" = "Fortsätt utan miniatyrer";
@@ -103,6 +110,7 @@
 "Deactivation was rejected by the server." = "Inaktiveringen avvisades av servern.";
 "Debug Logs" = "Felsökningsloggar";
 "Device Control" = "Enhetskontroll";
+"Dim the other windows" = "Dämpa de andra fönstren";
 "Dinner" = "Middag";
 "Disabled" = "Inaktiverad";
 "Do Not Move" = "Flytta inte";
@@ -112,6 +120,8 @@
 "Done" = "Klar";
 "Don’t check for updates periodically" = "Sök inte efter uppdateringar regelbundet";
 "Don’t send" = "Skicka inte";
+"Duration of a full-screen move" = "Tid för en förflyttning över hela skärmen";
+"Duration of a one-step move" = "Tid för en förflyttning ett steg";
 "During your trial" = "Under din provperiod";
 "e.g. com.example.app" = "t.ex. com.example.app";
 "e.g. Debug" = "t.ex. Debug";
@@ -125,6 +135,7 @@
 "Fade out animation of Switcher" = "Uttoningsanimering för växlaren";
 "Failed to import settings" = "Kunde inte importera inställningar";
 "Feature" = "Funktion";
+"Fill" = "Fyllning";
 "Filtering" = "Filtrering";
 "Find a window by typing" = "Hitta ett fönster genom att skriva";
 "Fixed size" = "Fast storlek";
@@ -140,6 +151,8 @@
 "Get Pro to keep these features" = "Skaffa Pro för att behålla funktionerna";
 "Give different groups of windows their own shortcuts." = "Ge olika fönstergrupper egna kortkommandon.";
 "Give your previews more room" = "Mer utrymme för dina förhandsvisningar";
+"Glass" = "Glas";
+"Glow" = "Glöd";
 "Go back" = "Tillbaka";
 "Grant permission" = "Bevilja behörighet";
 "Group apps" = "Gruppera appar";
@@ -151,6 +164,7 @@
 "Hide status icons" = "Dölj statusikoner";
 "Hide windows" = "Dölj fönster";
 "Hide/Show app" = "Dölj/Visa app";
+"Highlight" = "Markering";
 "Hold" = "Håll ned";
 "hold" = "håll ned";
 "I can move myself to the Applications folder if you'd like." = "Jag kan flytta mig själv till mappen Program om du vill.";
@@ -170,6 +184,7 @@
 "Language Change" = "Språkändring";
 "Large" = "Stor";
 "Later" = "Senare";
+"Lets AltTab tell you when one of its permissions is turned off." = "Låter AltTab meddela dig när någon av dess behörigheter stängs av.";
 "License doesn't cover this version" = "Licensen täcker inte den här versionen";
 "License will remain valid and usable to activate AltTab on any machine" = "Licensen förblir giltig och kan användas för att aktivera AltTab på vilken dator som helst";
 "Light" = "Ljus";
@@ -191,22 +206,29 @@
 "Never" = "Aldrig";
 "Never send crash reports" = "Skicka aldrig kraschrapporter";
 "Next" = "Nästa";
+"Nice to have" = "Valfri";
 "No response from server." = "Inget svar från servern.";
 "No Window" = "Inget fönster";
 "Non-active apps" = "Icke-aktiva appar";
 "Non-visible Spaces" = "Skrivbord som inte visas";
+"Not allowed" = "Inte tillåten";
+"Not now" = "Inte nu";
 "Notes" = "Anteckningar";
 "Notes — List" = "Anteckningar — Lista";
+"Notifications" = "Notiser";
 "OK" = "OK";
 "One-time purchase" = "Engångsköp";
 "Only 1 shortcut" = "Bara 1 kortkommando";
 "Only on different screen" = "Endast på annan skärm";
+"Open Settings" = "Öppna inställningar";
+"Open System Settings" = "Öppna Systeminställningar";
 "Open Trackpad Settings…" = "Öppna inställningar för Styrplatta…";
 "Order windows by" = "Sortera fönster efter";
 "Ordering & Grouping" = "Sortering och gruppering";
 "Overridden in Shortcut:" = "Åsidosatt i Kortkommando:";
 "Override System Protections" = "Förbigå systemskydd";
 "Paste your license key:" = "Klistra in din licensnyckel:";
+"Permissions" = "Behörigheter";
 "Photos" = "Bilder";
 "Pick a machine to deactivate so you can activate here." = "Välj en dator att inaktivera så att du kan aktivera här.";
 "Please drag AltTab into the Applications folder manually." = "Dra AltTab till mappen Program manuellt.";
@@ -235,6 +257,8 @@
 "Remember my choice" = "Kom ihåg mitt val";
 "Report a bug" = "Rapportera ett fel";
 "Report on current version" = "Rapportera om aktuell version";
+"Required" = "Krävs";
+"Required permissions let AltTab work at all; nice-to-have ones add features. The status updates as soon as you change it in System Settings." = "Utan nödvändiga behörigheter fungerar inte AltTab; valfria lägger till funktioner. Statusen uppdateras så fort du ändrar den i Systeminställningar.";
 "Reset settings and restart" = "Återställ inställningar och starta om";
 "Restart Now" = "Starta om nu";
 "Safari — Food" = "Safari — Mat";
@@ -245,6 +269,7 @@
 "Screen showing AltTab" = "Skärm som visar AltTab";
 "Search" = "Sök";
 "Search — find a window by typing" = "Sök — hitta ett fönster genom att skriva";
+"Search, extra shortcuts and App Icons are a one-time purchase away." = "Sökning, extra kortkommandon och appikoner är tillgängliga med ett engångsköp.";
 "Searches started during your trial: %@" = "Sökningar som startats under provperioden: %@";
 "See your windows in a compact list" = "Visa dina fönster i en kompakt lista";
 "Select %1$@ then click %2$@" = "Markera %1$@ och klicka på %2$@";
@@ -285,6 +310,7 @@
 "Size" = "Storlek";
 "Skipped" = "Hoppade över";
 "Small" = "Liten";
+"Smooth selection movement" = "Mjuk förflyttning av markeringen";
 "Something good." = "Något gott.";
 "Source code" = "Källkod";
 "Space Order" = "Skrivbordsordning";
@@ -319,6 +345,7 @@
 "Trip checklist" = "Reselista";
 "Trip list" = "Reselista";
 "Try a different window style" = "Prova en annan fönsterstil";
+"Try again" = "Försök igen";
 "Try all four Pro features." = "Prova alla fyra Pro-funktioner.";
 "Try it right now" = "Testa nu direkt";
 "Unassign existing shortcut and continue" = "Ta bort befintligt kortkommando och fortsätt";
@@ -333,6 +360,7 @@
 "Updates policy" = "Policy för uppdateringar";
 "Usage" = "Användning";
 "Use App Icons" = "Använd appikoner";
+"Use the system accent color" = "Använd systemets accentfärg";
 "Use Titles" = "Använd titlar";
 "Version" = "Version";
 "View existing discussions" = "Visa befintliga diskussioner";
@@ -367,20 +395,8 @@
 "You may need to disable some conflicting system gestures" = "Du kan behöva inaktivera vissa motstridiga systemgester";
 "You reached for AltTab Pro this week" = "Du sträckte dig efter AltTab Pro den här veckan";
 "You're running v%1$@. v%2$@ is available. The bug you're seeing may already be fixed — please update first and check before reporting." = "Du kör v%1$@. v%2$@ är tillgänglig. Felet du ser kan redan vara åtgärdat — uppdatera först och kontrollera innan du rapporterar.";
+"You've used AltTab %@ times over the last %d months." = "Du har använt AltTab %1$@ gånger under de senaste %2$d månaderna.";
 "Your AltTab Pro trial has ended" = "Din provperiod för AltTab Pro har avslutats";
 "Your feedback will be submitted as a public GitHub issue." = "Din feedback skickas in som ett offentligt GitHub-ärende.";
 "Your Pro trial starts when AltTab is ready" = "Din Pro-provperiod börjar när AltTab är redo";
 "Your settings reset every time AltTab restarts." = "Dina inställningar återställs varje gång AltTab startas om.";
-
-/* Startup recovery */
-"AltTab couldn’t start." = "AltTab kunde inte starta.";
-
-/* Startup recovery */
-"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "AltTab kunde inte komma åt tangentbordet eller musen. Du kan försöka igen eller avsluta AltTab.";
-
-/* Startup recovery */
-"Try again" = "Försök igen";
-"AltTab Pro is still here" = "AltTab Pro finns fortfarande här";
-"Not now" = "Inte nu";
-"Search, extra shortcuts and App Icons are a one-time purchase away." = "Sökning, extra kortkommandon och appikoner är tillgängliga med ett engångsköp.";
-"You've used AltTab %@ times over the last %d months." = "Du har använt AltTab %1$@ gånger under de senaste %2$d månaderna.";

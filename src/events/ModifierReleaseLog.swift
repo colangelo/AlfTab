@@ -223,6 +223,7 @@ enum ModifierReleaseLog {
 
     @discardableResult
     static func record(_ flags: NSEvent.ModifierFlags, timestamp: UInt64 = DispatchTime.now().uptimeNanoseconds) -> ModifierChange {
+        ControlHold.modifiersRecorded(flags)
         let modifiers = cocoaToCarbonFlags(flags).cleaned()
         lock.lock()
         defer { lock.unlock() }
@@ -250,6 +251,7 @@ enum ModifierReleaseLog {
     /// Identifies the observed press for cleanup after the main loop can process its hotkey.
     @discardableResult
     static func recordKeyDown(_ keyCode: UInt32, _ flags: NSEvent.ModifierFlags, isARepeat: Bool = false, timestamp: UInt64 = DispatchTime.now().uptimeNanoseconds) -> UInt64? {
+        ControlHold.keyDownRecorded()
         guard !isARepeat else { return nil }
         let chord = Chord(keyCode: keyCode, modifiers: cocoaToCarbonFlags(flags))
         lock.lock()

@@ -1,4 +1,5 @@
 "%@ now has a Pro tier" = "В %@ появился тариф Pro";
+"%@ was turned off" = "%@ выключено";
 "%@ — last seen %@" = "%1$@ — последняя активность %2$@";
 "12 windows to browse" = "12 окон для просмотра";
 "2 matching windows" = "Найдено 2 окна";
@@ -31,14 +32,18 @@
 "All Windows" = "Все окна";
 "Allowed" = "Разрешено";
 "Alphabetical Order" = "По алфавиту";
+"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "AltTab не удалось получить доступ к клавиатуре или мыши. Вы можете повторить попытку или выйти из AltTab.";
+"AltTab couldn’t start." = "Не удалось запустить AltTab.";
 "AltTab crashed last time you used it. Sending a crash report will help get the issue fixed" = "В прошлый раз AltTab завершился со сбоем. Отправка отчёта о сбое поможет устранить проблему";
 "AltTab doesn’t support app-specific access. Click %@" = "AltTab не поддерживает доступ только к отдельным приложениям\nНажмите %@";
 "AltTab is ready" = "AltTab готов";
 "AltTab is running without Screen Recording permissions. %@ won’t show." = "AltTab работает без разрешения на запись экрана. %@ не будут отображаться.";
 "AltTab needs access to all apps to switch between their windows." = "Для переключения между окнами всех приложений AltTab нужен доступ к этим приложениям.";
+"AltTab needs it to work fully. Click to grant it again in Settings › Permissions." = "AltTab нужно это разрешение для полной работы. Нажмите, чтобы снова дать его в Настройках › Разрешения.";
 "AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:" = "Файл настроек AltTab является символической ссылкой. macOS не поддерживает символические ссылки для настроек. Используйте здесь обычный файл вместо символической ссылки:";
 "AltTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:" = "Файл настроек AltTab недоступен для записи под вашей учётной записью. Исправьте владельца и права доступа к файлу здесь:";
 "AltTab Pro" = "AltTab Pro";
+"AltTab Pro is still here" = "AltTab Pro по-прежнему доступен";
 "AltTab requires some permissions" = "AltTab нужны некоторые разрешения";
 "AltTab requires this permission to focus windows for you." = "Это разрешение нужно AltTab, чтобы выводить окна на передний план.";
 "AltTab requires this permission to show you pictures of each window." = "Это разрешение нужно AltTab, чтобы показывать изображение каждого окна.";
@@ -65,6 +70,7 @@
 "Auto Size — larger previews with few windows, more at once with many" = "Автоматический размер — крупнее при малом числе окон, компактнее при большом";
 "Auto-install updates periodically" = "Периодически устанавливать обновления автоматически";
 "Automatic activation failed" = "Не удалось выполнить автоматическую активацию";
+"Border thickness" = "Толщина рамки";
 "Breakfast" = "Завтрак";
 "Brief description of the bug" = "Краткое описание ошибки";
 "Brief description of the change" = "Краткое описание изменения";
@@ -82,6 +88,7 @@
 "Click %@" = "Нажмите %@";
 "Close" = "Закрыть";
 "Close window" = "Закрыть окно";
+"Color" = "Цвет";
 "Conflicting shortcut" = "Конфликт сочетания клавиш";
 "Continue" = "Продолжить";
 "Continue without thumbnails" = "Продолжить без миниатюр";
@@ -103,6 +110,7 @@
 "Deactivation was rejected by the server." = "Сервер отклонил деактивацию.";
 "Debug Logs" = "Журналы отладки";
 "Device Control" = "Управление устройством";
+"Dim the other windows" = "Затемнять остальные окна";
 "Dinner" = "Ужин";
 "Disabled" = "Отключено";
 "Do Not Move" = "Не перемещать";
@@ -112,6 +120,8 @@
 "Done" = "Готово";
 "Don’t check for updates periodically" = "Не проверять обновления автоматически";
 "Don’t send" = "Не отправлять";
+"Duration of a full-screen move" = "Длительность перехода на весь экран";
+"Duration of a one-step move" = "Длительность перехода на один шаг";
 "During your trial" = "Во время пробного периода";
 "e.g. com.example.app" = "напр. com.example.app";
 "e.g. Debug" = "напр. Debug";
@@ -125,6 +135,7 @@
 "Fade out animation of Switcher" = "Анимация исчезновения переключателя";
 "Failed to import settings" = "Не удалось импортировать настройки";
 "Feature" = "Функция";
+"Fill" = "Заливка";
 "Filtering" = "Фильтрация";
 "Find a window by typing" = "Найдите окно, набрав текст";
 "Fixed size" = "Фиксированный размер";
@@ -140,6 +151,8 @@
 "Get Pro to keep these features" = "Купите Pro, чтобы сохранить эти функции";
 "Give different groups of windows their own shortcuts." = "Назначьте разные сочетания клавиш группам окон.";
 "Give your previews more room" = "Больше места для предпросмотра";
+"Glass" = "Стекло";
+"Glow" = "Свечение";
 "Go back" = "Назад";
 "Grant permission" = "Предоставить разрешение";
 "Group apps" = "Группировать приложения";
@@ -151,6 +164,7 @@
 "Hide status icons" = "Скрывать значки статуса";
 "Hide windows" = "Скрывать окна";
 "Hide/Show app" = "Скрыть/показать приложение";
+"Highlight" = "Выделение";
 "Hold" = "Удерживать";
 "hold" = "удерживать";
 "I can move myself to the Applications folder if you'd like." = "Я могу самостоятельно переместиться в папку «Программы», если хотите.";
@@ -170,6 +184,7 @@
 "Language Change" = "Смена языка";
 "Large" = "Большой";
 "Later" = "Позже";
+"Lets AltTab tell you when one of its permissions is turned off." = "Позволяет AltTab сообщить вам, когда одно из его разрешений выключено.";
 "License doesn't cover this version" = "Лицензия не распространяется на эту версию";
 "License will remain valid and usable to activate AltTab on any machine" = "Лицензия останется действительной и пригодной для активации AltTab на любом компьютере";
 "Light" = "Светлая";
@@ -191,22 +206,29 @@
 "Never" = "Никогда";
 "Never send crash reports" = "Никогда не отправлять отчёты о сбоях";
 "Next" = "Далее";
+"Nice to have" = "Желательно";
 "No response from server." = "Нет ответа от сервера.";
 "No Window" = "Без окна";
 "Non-active apps" = "Неактивные приложения";
 "Non-visible Spaces" = "Невидимые пространства";
+"Not allowed" = "Не разрешено";
+"Not now" = "Не сейчас";
 "Notes" = "Заметки";
 "Notes — List" = "Заметки — Список";
+"Notifications" = "Уведомления";
 "OK" = "OK";
 "One-time purchase" = "Разовая покупка";
 "Only 1 shortcut" = "Всего 1 сочетание";
 "Only on different screen" = "Только на другом экране";
+"Open Settings" = "Открыть настройки";
+"Open System Settings" = "Открыть Системные настройки";
 "Open Trackpad Settings…" = "Открыть настройки Трекпада…";
 "Order windows by" = "Сортировка окон";
 "Ordering & Grouping" = "Сортировка и группировка";
 "Overridden in Shortcut:" = "Переопределено в сочетании клавиш:";
 "Override System Protections" = "Обойти защиту системы";
 "Paste your license key:" = "Вставьте лицензионный ключ:";
+"Permissions" = "Разрешения";
 "Photos" = "Фото";
 "Pick a machine to deactivate so you can activate here." = "Выберите компьютер для деактивации, чтобы активировать здесь.";
 "Please drag AltTab into the Applications folder manually." = "Перетащите AltTab в папку «Программы» вручную.";
@@ -235,6 +257,8 @@
 "Remember my choice" = "Запомнить мой выбор";
 "Report a bug" = "Сообщить об ошибке";
 "Report on current version" = "Сообщить о текущей версии";
+"Required" = "Обязательно";
+"Required permissions let AltTab work at all; nice-to-have ones add features. The status updates as soon as you change it in System Settings." = "Без обязательных разрешений AltTab не работает; желательные добавляют функции. Статус обновляется сразу после изменения в Системных настройках.";
 "Reset settings and restart" = "Сбросить настройки и перезапустить";
 "Restart Now" = "Перезапустить сейчас";
 "Safari — Food" = "Safari — Еда";
@@ -245,6 +269,7 @@
 "Screen showing AltTab" = "Экран с AltTab";
 "Search" = "Поиск";
 "Search — find a window by typing" = "Поиск — найдите окно по тексту";
+"Search, extra shortcuts and App Icons are a one-time purchase away." = "Поиск, дополнительные сочетания клавиш и значки приложений доступны после разовой покупки.";
 "Searches started during your trial: %@" = "Поиски, начатые за пробный период: %@";
 "See your windows in a compact list" = "Просматривайте окна в компактном списке";
 "Select %1$@ then click %2$@" = "Выберите %1$@ и нажмите %2$@";
@@ -285,6 +310,7 @@
 "Size" = "Размер";
 "Skipped" = "Пропущено";
 "Small" = "Маленький";
+"Smooth selection movement" = "Плавное перемещение выделения";
 "Something good." = "Будет вкусно.";
 "Source code" = "Исходный код";
 "Space Order" = "Порядок пространств";
@@ -319,6 +345,7 @@
 "Trip checklist" = "Список в дорогу";
 "Trip list" = "В дорогу";
 "Try a different window style" = "Попробуйте другой стиль окон";
+"Try again" = "Повторить попытку";
 "Try all four Pro features." = "Попробуйте все четыре функции Pro.";
 "Try it right now" = "Попробуйте прямо сейчас";
 "Unassign existing shortcut and continue" = "Снять текущее сочетание и продолжить";
@@ -333,6 +360,7 @@
 "Updates policy" = "Политика обновлений";
 "Usage" = "Использование";
 "Use App Icons" = "Использовать значки";
+"Use the system accent color" = "Использовать системный цвет акцента";
 "Use Titles" = "Использовать заголовки";
 "Version" = "Версия";
 "View existing discussions" = "Просмотр существующих обсуждений";
@@ -367,20 +395,8 @@
 "You may need to disable some conflicting system gestures" = "Возможно, потребуется отключить некоторые конфликтующие системные жесты";
 "You reached for AltTab Pro this week" = "На этой неделе вам понадобился AltTab Pro";
 "You're running v%1$@. v%2$@ is available. The bug you're seeing may already be fixed — please update first and check before reporting." = "У вас установлена v%1$@. Доступна v%2$@. Ошибка, с которой вы столкнулись, возможно, уже исправлена — сначала обновитесь и проверьте, прежде чем сообщать о ней.";
+"You've used AltTab %@ times over the last %d months." = "За последние %2$d мес. вы использовали AltTab %1$@ раз.";
 "Your AltTab Pro trial has ended" = "Пробный период AltTab Pro завершён";
 "Your feedback will be submitted as a public GitHub issue." = "Ваш отзыв будет отправлен как публичный issue на GitHub.";
 "Your Pro trial starts when AltTab is ready" = "Пробный период Pro начнётся, когда AltTab будет готов к работе";
 "Your settings reset every time AltTab restarts." = "Ваши настройки сбрасываются при каждом перезапуске AltTab.";
-
-/* Startup recovery */
-"AltTab couldn’t start." = "Не удалось запустить AltTab.";
-
-/* Startup recovery */
-"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "AltTab не удалось получить доступ к клавиатуре или мыши. Вы можете повторить попытку или выйти из AltTab.";
-
-/* Startup recovery */
-"Try again" = "Повторить попытку";
-"AltTab Pro is still here" = "AltTab Pro по-прежнему доступен";
-"Not now" = "Не сейчас";
-"Search, extra shortcuts and App Icons are a one-time purchase away." = "Поиск, дополнительные сочетания клавиш и значки приложений доступны после разовой покупки.";
-"You've used AltTab %@ times over the last %d months." = "За последние %2$d мес. вы использовали AltTab %1$@ раз.";

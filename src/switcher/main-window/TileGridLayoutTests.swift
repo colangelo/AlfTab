@@ -5,7 +5,7 @@ import XCTest
 /// numbers out — no AppKit, no screen, no `Appearance`.
 ///
 /// Groups: A one row · B wrapping · C right-to-left · D tile size (the shape of #6010) · E centering ·
-/// F the auto size.
+/// F the auto size · G scrolling a tile into view · H how long a smooth move lasts.
 final class TileGridLayoutTests: XCTestCase {
     private let padding = CGFloat(5)
     private let tileHeight = CGFloat(100)
@@ -271,5 +271,85 @@ final class TileGridLayoutTests: XCTestCase {
         }
         XCTAssertEqual(measured, ["large", "medium", "small"])
         XCTAssertEqual(picked, measured.last)
+    }
+
+    // MARK: - G. Scrolling a tile into view (the smooth up/down move animates to this origin)
+
+    private let visible = CGRect(x: 0, y: 200, width: 600, height: 300)
+
+    func testRevealReturnsNilWhenTheTileIsAlreadyFullyVisible() {
+        XCTAssertNil(TileGridLayout.scrollOriginToReveal(CGRect(x: 10, y: 250, width: 100, height: 100), in: visible))
+    }
+
+    func testRevealScrollsDownJustEnoughForATileBelowTheView() {
+        XCTAssertEqual(TileGridLayout.scrollOriginToReveal(CGRect(x: 10, y: 480, width: 100, height: 100), in: visible),
+                       CGPoint(x: 0, y: 280))
+    }
+
+    func testRevealScrollsUpToATileAboveTheView() {
+        XCTAssertEqual(TileGridLayout.scrollOriginToReveal(CGRect(x: 10, y: 150, width: 100, height: 100), in: visible),
+                       CGPoint(x: 0, y: 150))
+    }
+
+    func testRevealAlignsTheTopOfATileTallerThanTheView() {
+        XCTAssertEqual(TileGridLayout.scrollOriginToReveal(CGRect(x: 10, y: 100, width: 100, height: 500), in: visible),
+                       CGPoint(x: 0, y: 100))
+    }
+
+    func testRevealKeepsTheHorizontalOffset() {
+        let shifted = CGRect(x: 40, y: 200, width: 600, height: 300)
+        XCTAssertEqual(TileGridLayout.scrollOriginToReveal(CGRect(x: 60, y: 520, width: 100, height: 100), in: shifted),
+                       CGPoint(x: 40, y: 320))
+    }
+
+    // MARK: - H. How long a smooth move lasts (longer travel, more time, so a wrap stays readable)
+
+    private static let view = CGSize(width: 1200, height: 600)
+    private static let timing = SmoothMoveTiming.defaults
+
+    private static func duration(dx: CGFloat = 0, dy: CGFloat = 0, _ timing: SmoothMoveTiming = timing) -> TimeInterval {
+        timing.duration(travel: CGVector(dx: dx, dy: dy), viewSize: view)
+    }
+
+    func testOneRowAndOneTileMovesTakeTheStepDuration() {
+        XCTAssertEqual(Self.duration(dy: 200), Self.timing.step)
+        XCTAssertEqual(Self.duration(dx: 240), Self.timing.step)
+    }
+
+    func testALongMoveLastsLongerThanAShortOne() {
+        XCTAssertGreaterThan(Self.duration(dy: 600), Self.duration(dy: 300))
+        XCTAssertGreaterThan(Self.duration(dy: 300), Self.timing.step)
+    }
+
+    func testAFullViewMoveTakesTheFullViewDuration() {
+        XCTAssertEqual(Self.duration(dy: 600), Self.timing.fullView, accuracy: 1e-9)
+    }
+
+    func testSidewaysTravelIsMeasuredAgainstTheViewWidth() {
+        XCTAssertEqual(Self.duration(dx: 1200), Self.duration(dy: 600), accuracy: 1e-9)
+    }
+
+    func testTheLargerShareOfTheViewSetsTheDuration() {
+        XCTAssertEqual(Self.duration(dx: 240, dy: 600), Self.duration(dy: 600), accuracy: 1e-9)
+    }
+
+    func testAWrapAcrossAVeryTallGridIsCapped() {
+        XCTAssertEqual(Self.duration(dy: 10_000), Self.timing.maxDuration)
+        XCTAssertEqual(Self.timing.maxDuration, 0.792, accuracy: 1e-9)
+    }
+
+    func testDirectionDoesNotMatter() {
+        XCTAssertEqual(Self.duration(dx: -400, dy: -500), Self.duration(dx: 400, dy: 500))
+    }
+
+    func testAStepLongerThanTheFullViewDurationStillHolds() {
+        let slowStep = SmoothMoveTiming(step: 0.5, fullView: 0.3)
+        XCTAssertEqual(Self.duration(dy: 600, slowStep), 0.5)
+        XCTAssertEqual(Self.duration(dy: 10_000, slowStep), 0.5)
+    }
+
+    func testStoredTimingIsClampedToTheSliderRanges() {
+        XCTAssertEqual(SmoothMoveTiming.from(stepMs: 280, fullViewMs: 720), SmoothMoveTiming.defaults)
+        XCTAssertEqual(SmoothMoveTiming.from(stepMs: 5, fullViewMs: 99_999), SmoothMoveTiming(step: 0.1, fullView: 1.5))
     }
 }

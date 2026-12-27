@@ -1,4 +1,5 @@
 "%@ now has a Pro tier" = "%@ now has a Pro tier";
+"%@ was turned off" = "%@ was turned off";
 "%@ — last seen %@" = "%@ — last seen %@";
 "12 windows to browse" = "12 windows to browse";
 "2 matching windows" = "2 matching windows";
@@ -31,14 +32,18 @@
 "All Windows" = "All Windows";
 "Allowed" = "Allowed";
 "Alphabetical Order" = "Alphabetical Order";
+"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab.";
+"AltTab couldn’t start." = "AltTab couldn’t start.";
 "AltTab crashed last time you used it. Sending a crash report will help get the issue fixed" = "AltTab crashed last time you used it. Sending a crash report will help get the issue fixed";
 "AltTab doesn’t support app-specific access. Click %@" = "AltTab doesn’t support app-specific access\nClick %@";
 "AltTab is ready" = "AltTab is ready";
 "AltTab is running without Screen Recording permissions. %@ won’t show." = "AltTab is running without Screen Recording permissions. %@ won’t show.";
 "AltTab needs access to all apps to switch between their windows." = "AltTab needs access to all apps to switch between their windows.";
+"AltTab needs it to work fully. Click to grant it again in Settings › Permissions." = "AltTab needs it to work fully. Click to grant it again in Settings › Permissions.";
 "AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:" = "AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:";
 "AltTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:" = "AltTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:";
 "AltTab Pro" = "AltTab Pro";
+"AltTab Pro is still here" = "AltTab Pro is still here";
 "AltTab requires some permissions" = "AltTab requires some permissions";
 "AltTab requires this permission to focus windows for you." = "AltTab requires this permission to focus windows for you.";
 "AltTab requires this permission to show you pictures of each window." = "AltTab requires this permission to show you pictures of each window.";
@@ -65,6 +70,7 @@
 "Auto Size — larger previews with few windows, more at once with many" = "Auto Size — larger previews with few windows, more at once with many";
 "Auto-install updates periodically" = "Auto-install updates periodically";
 "Automatic activation failed" = "Automatic activation failed";
+"Border thickness" = "Border thickness";
 "Breakfast" = "Breakfast";
 "Brief description of the bug" = "Brief description of the bug";
 "Brief description of the change" = "Brief description of the change";
@@ -82,6 +88,7 @@
 "Click %@" = "Click %@";
 "Close" = "Close";
 "Close window" = "Close window";
+"Color" = "Color";
 "Conflicting shortcut" = "Conflicting shortcut";
 "Continue" = "Continue";
 "Continue without thumbnails" = "Continue without thumbnails";
@@ -103,6 +110,7 @@
 "Deactivation was rejected by the server." = "Deactivation was rejected by the server.";
 "Debug Logs" = "Debug Logs";
 "Device Control" = "Device Control";
+"Dim the other windows" = "Dim the other windows";
 "Dinner" = "Dinner";
 "Disabled" = "Disabled";
 "Do Not Move" = "Do Not Move";
@@ -112,6 +120,8 @@
 "Done" = "Done";
 "Don’t check for updates periodically" = "Don’t check for updates periodically";
 "Don’t send" = "Don’t send";
+"Duration of a full-screen move" = "Duration of a full-screen move";
+"Duration of a one-step move" = "Duration of a one-step move";
 "During your trial" = "During your trial";
 "e.g. com.example.app" = "e.g. com.example.app";
 "e.g. Debug" = "e.g. Debug";
@@ -125,6 +135,7 @@
 "Fade out animation of Switcher" = "Fade out animation of Switcher";
 "Failed to import settings" = "Failed to import settings";
 "Feature" = "Feature";
+"Fill" = "Fill";
 "Filtering" = "Filtering";
 "Find a window by typing" = "Find a window by typing";
 "Fixed size" = "Fixed size";
@@ -140,6 +151,8 @@
 "Get Pro to keep these features" = "Get Pro to keep these features";
 "Give different groups of windows their own shortcuts." = "Give different groups of windows their own shortcuts.";
 "Give your previews more room" = "Give your previews more room";
+"Glass" = "Glass";
+"Glow" = "Glow";
 "Go back" = "Go back";
 "Grant permission" = "Grant permission";
 "Group apps" = "Group apps";
@@ -151,6 +164,7 @@
 "Hide status icons" = "Hide status icons";
 "Hide windows" = "Hide windows";
 "Hide/Show app" = "Hide/Show app";
+"Highlight" = "Highlight";
 "Hold" = "Hold";
 "hold" = "hold";
 "I can move myself to the Applications folder if you'd like." = "I can move myself to the Applications folder if you'd like.";
@@ -170,6 +184,7 @@
 "Language Change" = "Language Change";
 "Large" = "Large";
 "Later" = "Later";
+"Lets AltTab tell you when one of its permissions is turned off." = "Lets AltTab tell you when one of its permissions is turned off.";
 "License doesn't cover this version" = "License doesn't cover this version";
 "License will remain valid and usable to activate AltTab on any machine" = "License will remain valid and usable to activate AltTab on any machine";
 "Light" = "Light";
@@ -191,22 +206,29 @@
 "Never" = "Never";
 "Never send crash reports" = "Never send crash reports";
 "Next" = "Next";
+"Nice to have" = "Nice to have";
 "No response from server." = "No response from server.";
 "No Window" = "No Window";
 "Non-active apps" = "Non-active apps";
 "Non-visible Spaces" = "Non-visible Spaces";
+"Not allowed" = "Not allowed";
+"Not now" = "Not now";
 "Notes" = "Notes";
 "Notes — List" = "Notes — List";
+"Notifications" = "Notifications";
 "OK" = "OK";
 "One-time purchase" = "One-time purchase";
 "Only 1 shortcut" = "Only 1 shortcut";
 "Only on different screen" = "Only on different screen";
+"Open Settings" = "Open Settings";
+"Open System Settings" = "Open System Settings";
 "Open Trackpad Settings…" = "Open Trackpad Settings…";
 "Order windows by" = "Order windows by";
 "Ordering & Grouping" = "Ordering & Grouping";
 "Overridden in Shortcut:" = "Overridden in Shortcut:";
 "Override System Protections" = "Override System Protections";
 "Paste your license key:" = "Paste your license key:";
+"Permissions" = "Permissions";
 "Photos" = "Photos";
 "Pick a machine to deactivate so you can activate here." = "Pick a machine to deactivate so you can activate here.";
 "Please drag AltTab into the Applications folder manually." = "Please drag AltTab into the Applications folder manually.";
@@ -235,6 +257,8 @@
 "Remember my choice" = "Remember my choice";
 "Report a bug" = "Report a bug";
 "Report on current version" = "Report on current version";
+"Required" = "Required";
+"Required permissions let AltTab work at all; nice-to-have ones add features. The status updates as soon as you change it in System Settings." = "Required permissions let AltTab work at all; nice-to-have ones add features. The status updates as soon as you change it in System Settings.";
 "Reset settings and restart" = "Reset settings and restart";
 "Restart Now" = "Restart Now";
 "Safari — Food" = "Safari — Food";
@@ -245,6 +269,7 @@
 "Screen showing AltTab" = "Screen showing AltTab";
 "Search" = "Search";
 "Search — find a window by typing" = "Search — find a window by typing";
+"Search, extra shortcuts and App Icons are a one-time purchase away." = "Search, extra shortcuts and App Icons are a one-time purchase away.";
 "Searches started during your trial: %@" = "Searches started during your trial: %@";
 "See your windows in a compact list" = "See your windows in a compact list";
 "Select %1$@ then click %2$@" = "Select %1$@ then click %2$@";
@@ -285,6 +310,7 @@
 "Size" = "Size";
 "Skipped" = "Skipped";
 "Small" = "Small";
+"Smooth selection movement" = "Smooth selection movement";
 "Something good." = "Something good.";
 "Source code" = "Source code";
 "Space Order" = "Space Order";
@@ -319,6 +345,7 @@
 "Trip checklist" = "Trip checklist";
 "Trip list" = "Trip list";
 "Try a different window style" = "Try a different window style";
+"Try again" = "Try again";
 "Try all four Pro features." = "Try all four Pro features.";
 "Try it right now" = "Try it right now";
 "Unassign existing shortcut and continue" = "Unassign existing shortcut and continue";
@@ -333,6 +360,7 @@
 "Updates policy" = "Updates policy";
 "Usage" = "Usage";
 "Use App Icons" = "Use App Icons";
+"Use the system accent color" = "Use the system accent color";
 "Use Titles" = "Use Titles";
 "Version" = "Version";
 "View existing discussions" = "View existing discussions";
@@ -367,20 +395,8 @@
 "You may need to disable some conflicting system gestures" = "You may need to disable some conflicting system gestures";
 "You reached for AltTab Pro this week" = "You reached for AltTab Pro this week";
 "You're running v%1$@. v%2$@ is available. The bug you're seeing may already be fixed — please update first and check before reporting." = "You're running v%1$@. v%2$@ is available. The bug you're seeing may already be fixed — please update first and check before reporting.";
+"You've used AltTab %@ times over the last %d months." = "You've used AltTab %@ times over the last %d months.";
 "Your AltTab Pro trial has ended" = "Your AltTab Pro trial has ended";
 "Your feedback will be submitted as a public GitHub issue." = "Your feedback will be submitted as a public GitHub issue.";
 "Your Pro trial starts when AltTab is ready" = "Your Pro trial starts when AltTab is ready";
 "Your settings reset every time AltTab restarts." = "Your settings reset every time AltTab restarts.";
-
-/* Startup recovery */
-"AltTab couldn’t start." = "AltTab couldn’t start.";
-
-/* Startup recovery */
-"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab.";
-
-/* Startup recovery */
-"Try again" = "Try again";
-"AltTab Pro is still here" = "AltTab Pro is still here";
-"Not now" = "Not now";
-"Search, extra shortcuts and App Icons are a one-time purchase away." = "Search, extra shortcuts and App Icons are a one-time purchase away.";
-"You've used AltTab %@ times over the last %d months." = "You've used AltTab %@ times over the last %d months.";

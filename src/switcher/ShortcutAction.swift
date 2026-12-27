@@ -17,6 +17,12 @@ enum ShortcutActions {
         ShortcutAction(id: "vimCycleLeft", perform: { App.cycleSelection(.left) }),
         ShortcutAction(id: "vimCycleUp", perform: { App.cycleSelection(.up) }),
         ShortcutAction(id: "vimCycleDown", perform: { App.cycleSelection(.down) }),
+        ShortcutAction(id: "ctrlCycleLeft", perform: { controlCycle(.left) }),
+        ShortcutAction(id: "ctrlCycleRight", perform: { controlCycle(.right) }),
+        ShortcutAction(id: "ctrlCycleUp", perform: { controlCycle(.up) }),
+        ShortcutAction(id: "ctrlCycleDown", perform: { controlCycle(.down) }),
+        ShortcutAction(id: "ctrlCycleNext", perform: { controlCycle(.leading) }),
+        ShortcutAction(id: "ctrlCyclePrevious", perform: { controlCycle(.trailing) }),
         ShortcutAction(id: "cancelShortcut", perform: {
             guard let session = SwitcherSession.current else { return }
             let entry: SearchEntryStyle = Preferences.effectiveShortcutStyle(session.shortcutIndex) == .searchOnRelease ? .startedInSearch : .toggledMidSession
@@ -30,11 +36,25 @@ enum ShortcutActions {
         ShortcutAction(id: "toggleFullscreenWindowShortcut", perform: { onSelectedWindow { $0.toggleFullscreen() } }),
         ShortcutAction(id: WindowCommandAction.quit.rawValue, perform: { perform(.quit, on: Windows.selectedWindow()) }),
         ShortcutAction(id: "hideShowAppShortcut", perform: { onSelectedWindow { $0.application.hideOrShow() } }),
+        // ⌘, by default, the Mac convention, while the switcher is open.
+        ShortcutAction(id: "openSettingsShortcut", perform: {
+            App.hideUi()
+            App.showSettingsWindow()
+        }),
         ShortcutAction(id: "searchShortcut", perform: {
             guard SwitcherSession.isActive else { return }
             TilesView.toggleSearchModeFromShortcut()
         }),
     ]
+
+    /// With a ⌃ hold shortcut and vim keys on, ⌃J is also vim's hold+J, which already moved the selection.
+    private static func controlCycle(_ direction: Direction) {
+        let holdUsesControl = SwitcherSession.current.map {
+            ControlsTab.shortcuts[Preferences.indexToName("holdShortcut", $0.shortcutIndex)]?.shortcut.modifierFlags.contains(.control) ?? false
+        } ?? false
+        guard !(holdUsesControl && Preferences.vimKeysEnabled) else { return }
+        App.cycleSelection(direction)
+    }
 
     /// Acting on a tile is a commitment to THAT window, so from here the selection follows it by id rather
     /// than being re-derived as the default pick. Every one of these actions reorders the list under the
