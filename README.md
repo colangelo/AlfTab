@@ -1,8 +1,8 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/fork/alttab-header-dark.svg"><img src="docs/fork/alttab-header-light.svg" height="96" alt="AltTabALF"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/fork/alttab-header-dark.svg"><img src="docs/fork/alttab-header-light.svg" height="96" alt="AlfTab"></picture></p>
 
 <p align="center"><b>A personal fork of <a href="https://github.com/lwouis/alt-tab-macos">AltTab</a>, the window switcher for macOS, with keyboard and highlight additions.</b></p>
 
-AltTabALF ("Alfredo's Little Fork") is [AltTab](https://alt-tab.app) by lwouis plus a few changes its author wanted
+AlfTab is [AltTab](https://alt-tab.app) by lwouis plus a few changes its author wanted
 for daily use. Everything else is upstream's, and the fork follows each upstream release.
 
 ## What differs from AltTab
@@ -30,18 +30,18 @@ lwouis.
 
 ## Install
 
-There is no download: AltTabALF is built and signed on your own Mac. You need macOS, Xcode,
+There is no download: AlfTab is built and signed on your own Mac. You need macOS, Xcode,
 [just](https://github.com/casey/just), and an **Apple Development** signing identity in your keychain (Xcode ›
 Settings › Accounts creates one with a free Apple ID).
 
 ```bash
-git clone https://github.com/colangelo/AltTabALF.git
-cd AltTabALF
+git clone https://github.com/colangelo/AlfTab.git
+cd AlfTab
 ALTTAB_FORK_TEAM=<your team ID> just install-fork
 ```
 
-`install-fork` builds the Release app, names it AltTabALF, signs it with your identity, checks that the signature
-carries your team ID (the `OU` of your Apple Development certificate), installs it as `/Applications/AltTabALF.app`
+`install-fork` builds the Release app, names it AlfTab, signs it with your identity, checks that the signature
+carries your team ID (the `OU` of your Apple Development certificate), installs it as `/Applications/AlfTab.app`
 and starts it. Run it again after `git pull` to update. On the first launch, grant Accessibility and Screen Recording
 as AltTab asks.
 
@@ -52,7 +52,6 @@ with no signing identity at all.
 
 GNU GPL v3, like upstream ([LICENCE.md](LICENCE.md)). AltTab is by [lwouis](https://github.com/lwouis) and
 [its contributors](docs/contributors.md); its acknowledgments are in [docs/acknowledgments.md](docs/acknowledgments.md).
-The fork's changes are by Alfredo Colangelo.
 
 ---
 

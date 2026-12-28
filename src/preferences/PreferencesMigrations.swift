@@ -26,6 +26,19 @@ class PreferencesMigrations {
             }
         }
         Self.defaults.set(App.version, forKey: preferencesKey)
+        if ForkBuild.enabled { migrateForkMenubarIconToAlf() }
+    }
+
+    /// Once per install, the fork moves a stored upstream menubar icon (often copied from the official app's
+    /// settings) to its own mark in the same style: outlined, filled or coloured. A later pick in Settings stays.
+    static func migrateForkMenubarIconToAlf() {
+        let doneKey = "forkMenubarIconAlf"
+        guard Self.defaults.string(forKey: doneKey) == nil else { return }
+        if let old = Self.defaults.string(forKey: "menubarIcon"), let i = Int(old), (0...5).contains(i) {
+            let style = [MenubarIconPreference.alfOutlined, .alfFilled, .alfColored][i % 3]
+            Self.defaults.set(style.indexAsString, forKey: "menubarIcon")
+        }
+        Self.defaults.set("true", forKey: doneKey)
     }
 
     static func isVersionUpgrade(from previous: String?, to current: String) -> Bool {

@@ -6,11 +6,18 @@ enum MenubarIconPreference: CaseIterable, MacroPreference {
     case legacyOutlined
     case legacyFilled
     case legacyColored
+    // The fork's own mark (menubar-6/7/8.pdf): first in the picker and the default in the fork build.
+    case alfOutlined
+    case alfFilled
+    case alfColored
 
-    static let defaultIcon = Self.filled
-    static let displayOrder = [defaultIcon] + allCases.filter { $0 != defaultIcon }
+    static let alfIcons: [Self] = [.alfFilled, .alfOutlined, .alfColored]
+    static let defaultIcon = ForkBuild.enabled ? Self.alfFilled : Self.filled
+    static let displayOrder = ForkBuild.enabled
+        ? alfIcons + allCases.filter { !alfIcons.contains($0) }
+        : [defaultIcon] + allCases.filter { $0 != defaultIcon && !alfIcons.contains($0) }
 
-    var isTemplate: Bool { self != .colored && self != .legacyColored }
+    var isTemplate: Bool { self != .colored && self != .legacyColored && self != .alfColored }
 
     var localizedString: LocalizedString {
         switch self {
@@ -21,6 +28,9 @@ enum MenubarIconPreference: CaseIterable, MacroPreference {
             case .legacyOutlined: return "  "
             case .legacyFilled: return "  "
             case .legacyColored: return "  "
+            case .alfOutlined: return "   "
+            case .alfFilled: return "   "
+            case .alfColored: return "   "
         }
     }
 }

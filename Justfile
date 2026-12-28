@@ -17,8 +17,8 @@ build-unsigned:
     python3 scripts/assets/compile_illustrations.py --check
     xcodebuild -project alt-tab-macos.xcodeproj -scheme Debug -configuration Debug -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" -quiet
 
-# AltTabALF ("Alfredo's Little Fork" of AltTab): Release build of this checkout, signed with an Apple Development identity
-# of team $ALTTAB_FORK_TEAM (default CW56R63WQF, the owner's) and installed as /Applications/AltTabALF.app (an app with a menu bar
+# AlfTab, a fork of AltTab: Release build of this checkout, signed with an Apple Development identity
+# of team $ALTTAB_FORK_TEAM (default CW56R63WQF, the owner's) and installed as /Applications/AlfTab.app (an app with a menu bar
 # item lives in /Applications: some menu bar managers lose the icon of an app started from ~/Applications).
 # The app has no restricted entitlements, so it needs no provisioning profile: the finished bundle is signed directly,
 # after its Info.plist is rewritten (a build-time bundle-id override broke Settings).
@@ -40,8 +40,8 @@ install-fork:
     xcodebuild -project alt-tab-macos.xcodeproj -scheme Release -configuration Release -derivedDataPath DerivedData \
       CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" CURRENT_PROJECT_VERSION="$version" APPCENTER_SECRET="" \
       SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) ALTTAB_FORK' -quiet
-    plutil -replace CFBundleName -string AltTabALF "$app/Contents/Info.plist"
-    plutil -replace CFBundleDisplayName -string AltTabALF "$app/Contents/Info.plist"
+    plutil -replace CFBundleName -string AlfTab "$app/Contents/Info.plist"
+    plutil -replace CFBundleDisplayName -string AlfTab "$app/Contents/Info.plist"
     # The fork id goes on the app's Info.plist only: a PRODUCT_BUNDLE_IDENTIFIER build override reaches every target,
     # gives the embedded ShortcutRecorder resource bundle the app's id, and CoreUI then cannot find its assets, so
     # opening Settings throws. The URL scheme must equal the id (App.swift).
@@ -64,29 +64,30 @@ install-fork:
     just --justfile "{{justfile()}}" _place-fork "$app"
     echo "built $version from $(git rev-parse --short HEAD) on $(git branch --show-current)"
 
-# Put a signed AltTabALF bundle at /Applications/AltTabALF.app on this Mac: quit the running copy (kill -TERM), replace
-# the bundle, trash the old ~/Applications copies, seed settings, relaunch it if it was running. The relaunch runs `open`
-# inside a one-shot launchd job, so the app is not a child of the shell (or terminal multiplexer) that ran the recipe.
+# Put a signed AlfTab bundle at /Applications/AlfTab.app on this Mac: quit the running copy (kill -TERM), replace
+# the bundle, trash the old copies (AltTabALF, the earlier name, and ~/Applications), seed settings, relaunch it if it
+# was running. The relaunch runs `open` inside a one-shot launchd job, so the app is not a child of the shell (or
+# terminal multiplexer) that ran the recipe.
 _place-fork src:
     #!/usr/bin/env bash
     set -euo pipefail
     src="$(cd "$(dirname "{{src}}")" && pwd)/$(basename "{{src}}")"
-    dest=/Applications/AltTabALF.app
+    dest=/Applications/AlfTab.app
     stage=$(mktemp -d)
-    ditto "$src" "$stage/AltTabALF.app"
-    codesign --verify --deep --strict "$stage/AltTabALF.app"
+    ditto "$src" "$stage/AlfTab.app"
+    codesign --verify --deep --strict "$stage/AlfTab.app"
     # Match the app's own executable at the start of the command line, so a process that only mentions the path
     # in its arguments (tail, codesign, an editor) is never killed.
     running() { pgrep -f "^$1/Contents/MacOS/AltTab( |\$)"; }
     launch() {
-      local label="dev.alt-tab-macos.launch-alttabalf.$$"
+      local label="dev.alt-tab-macos.launch-alftab.$$"
       launchctl submit -l "$label" -- /usr/bin/open -g "$1"
       for _ in $(seq 1 20); do running "$1" >/dev/null && break; sleep 0.5; done
       launchctl remove "$label"
       running "$1" >/dev/null
     }
     was_running=no
-    for old in "$dest" "$HOME/Applications/AltTabALF.app" "$HOME/Applications/AltTabF.app" "$HOME/Applications/AltTab Fork.app"; do
+    for old in "$dest" /Applications/AltTabALF.app "$HOME/Applications/AltTabALF.app" "$HOME/Applications/AltTabF.app" "$HOME/Applications/AltTab Fork.app"; do
       pid=$(running "$old" || true)
       if [ -n "$pid" ]; then
         was_running=yes; kill -TERM $pid
@@ -105,19 +106,19 @@ _place-fork src:
     }
     trap restore EXIT
     if [ -e "$dest" ]; then mv "$dest" "$stage/old.app"; fi
-    ditto "$stage/AltTabALF.app" "$dest"
+    ditto "$stage/AlfTab.app" "$dest"
     trap - EXIT
     trash "$stage"
-    for old in "$HOME/Applications/AltTabALF.app" "$HOME/Applications/AltTabF.app" "$HOME/Applications/AltTab Fork.app"; do
+    for old in /Applications/AltTabALF.app "$HOME/Applications/AltTabALF.app" "$HOME/Applications/AltTabF.app" "$HOME/Applications/AltTab Fork.app"; do
       if [ -e "$old" ]; then trash "$old"; fi
     done
     just --justfile "{{justfile()}}" _fork-settings
     if [ "$was_running" = yes ]; then
-      launch "$dest" || { echo "error: AltTabALF did not relaunch" >&2; exit 1; }
+      launch "$dest" || { echo "error: AlfTab did not relaunch" >&2; exit 1; }
     fi
     echo "installed on $(hostname -s): $dest $(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$dest/Contents/Info.plist") $(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$dest/Contents/Info.plist"), running: $was_running"
 
-# Seed AltTabALF's settings from the official app's once (the fork has its own bundle id)
+# Seed AlfTab's settings from the official app's once (the fork has its own bundle id)
 _fork-settings:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -127,20 +128,20 @@ _fork-settings:
       echo "copied the official app's settings into com.lwouis.alt-tab-macos.fork"
     fi
 
-# Copy the installed AltTabALF to another Mac over ssh and place it there with the same steps as here
+# Copy the installed AlfTab to another Mac over ssh and place it there with the same steps as here
 # (_place-fork: /Applications, quit and relaunch if it was running, old copies trashed, settings seeded)
 push-fork host:
     #!/usr/bin/env bash
     set -euo pipefail
-    zip="${TMPDIR:-/tmp}/AltTabALF-push.zip"
-    ditto -c -k --keepParent /Applications/AltTabALF.app "$zip"
-    scp -q -o BatchMode=yes "$zip" "{{host}}:AltTabALF-push.zip"
-    scp -q -o BatchMode=yes Justfile "{{host}}:AltTabALF-push.just"
+    zip="${TMPDIR:-/tmp}/AlfTab-push.zip"
+    ditto -c -k --keepParent /Applications/AlfTab.app "$zip"
+    scp -q -o BatchMode=yes "$zip" "{{host}}:AlfTab-push.zip"
+    scp -q -o BatchMode=yes Justfile "{{host}}:AlfTab-push.just"
     trash "$zip"
     ssh -o BatchMode=yes "{{host}}" 'export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; set -euo pipefail
-      s=$(mktemp -d); ditto -x -k ~/AltTabALF-push.zip "$s"; trash ~/AltTabALF-push.zip
-      just --justfile ~/AltTabALF-push.just --working-directory "$s" _place-fork "$s/AltTabALF.app"
-      trash ~/AltTabALF-push.just "$s"'
+      s=$(mktemp -d); ditto -x -k ~/AlfTab-push.zip "$s"; trash ~/AlfTab-push.zip
+      just --justfile ~/AlfTab-push.just --working-directory "$s" _place-fork "$s/AlfTab.app"
+      trash ~/AlfTab-push.just "$s"'
 
 # Fail if a tracked file carries a real home path (upstream-bound branches start from this tree)
 lint-paths:

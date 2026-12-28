@@ -513,6 +513,9 @@
 		AD0500000000000000000103 /* menubar-3.pdf in Resources */ = {isa = PBXBuildFile; fileRef = AD0500000000000000000003 /* menubar-3.pdf */; };
 		AD0500000000000000000104 /* menubar-4.pdf in Resources */ = {isa = PBXBuildFile; fileRef = AD0500000000000000000004 /* menubar-4.pdf */; };
 		AD0500000000000000000105 /* menubar-5.pdf in Resources */ = {isa = PBXBuildFile; fileRef = AD0500000000000000000005 /* menubar-5.pdf */; };
+		AD0500000000000000000106 /* menubar-6.pdf in Resources */ = {isa = PBXBuildFile; fileRef = AD0500000000000000000006 /* menubar-6.pdf */; };
+		AD0500000000000000000107 /* menubar-7.pdf in Resources */ = {isa = PBXBuildFile; fileRef = AD0500000000000000000007 /* menubar-7.pdf */; };
+		AD0500000000000000000108 /* menubar-8.pdf in Resources */ = {isa = PBXBuildFile; fileRef = AD0500000000000000000008 /* menubar-8.pdf */; };
 		C07100000000000000000002 /* ProJourneyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C07100000000000000000001 /* ProJourneyView.swift */; };
 		C07100000000000000000004 /* pro-rabbit.png in Resources */ = {isa = PBXBuildFile; fileRef = C07100000000000000000003 /* pro-rabbit.png */; };
 		A01720261017000000000003 /* ProPromptPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01720261017000000000001 /* ProPromptPresentation.swift */; };
@@ -1009,6 +1012,9 @@
 		AD0500000000000000000003 /* menubar-3.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "menubar-3.pdf"; sourceTree = "<group>"; };
 		AD0500000000000000000004 /* menubar-4.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "menubar-4.pdf"; sourceTree = "<group>"; };
 		AD0500000000000000000005 /* menubar-5.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "menubar-5.pdf"; sourceTree = "<group>"; };
+		AD0500000000000000000006 /* menubar-6.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "menubar-6.pdf"; sourceTree = "<group>"; };
+		AD0500000000000000000007 /* menubar-7.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "menubar-7.pdf"; sourceTree = "<group>"; };
+		AD0500000000000000000008 /* menubar-8.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "menubar-8.pdf"; sourceTree = "<group>"; };
 		C07100000000000000000001 /* ProJourneyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "src/pro/ui/ProJourneyView.swift"; sourceTree = SOURCE_ROOT; };
 		C07100000000000000000003 /* pro-rabbit.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "resources/pro-rabbit.png"; sourceTree = SOURCE_ROOT; };
 		A01720261017000000000001 /* ProPromptPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProPromptPresentation.swift; sourceTree = "<group>"; };
@@ -1347,6 +1353,9 @@
 				AD0500000000000000000003 /* menubar-3.pdf */,
 				AD0500000000000000000004 /* menubar-4.pdf */,
 				AD0500000000000000000005 /* menubar-5.pdf */,
+				AD0500000000000000000006 /* menubar-6.pdf */,
+				AD0500000000000000000007 /* menubar-7.pdf */,
+				AD0500000000000000000008 /* menubar-8.pdf */,
 			);
 			path = menubar;
 			sourceTree = "<group>";
@@ -2229,6 +2238,9 @@
 				AD0500000000000000000103 /* menubar-3.pdf in Resources */,
 				AD0500000000000000000104 /* menubar-4.pdf in Resources */,
 				AD0500000000000000000105 /* menubar-5.pdf in Resources */,
+				AD0500000000000000000106 /* menubar-6.pdf in Resources */,
+				AD0500000000000000000107 /* menubar-7.pdf in Resources */,
+				AD0500000000000000000108 /* menubar-8.pdf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
