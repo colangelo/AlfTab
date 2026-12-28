@@ -21,9 +21,17 @@ for daily use. Everything else is upstream's, and the fork follows each upstream
   status and a button to each one in System Settings. When one is turned off, a notification says so (this needs
   the Notifications permission, which the same page lists).
 - **Next to the official app, not instead of it:** its own name, icon and bundle id
-  (`com.lwouis.alt-tab-macos.fork`), so System Settings, permissions and login items keep the two apart. The first
-  install copies the official app's settings. It has no auto-updater, because upstream's would replace it with the
-  official app.
+  (`com.lwouis.alt-tab-macos.fork`), so System Settings, permissions and login items keep the two apart. The menu bar
+  icon is its own too, in three styles to pick from in Settings › General. The first install copies the official
+  app's settings. It has no auto-updater, because upstream's would replace it with the official app.
+
+<p align="center">
+  <img src="docs/fork/highlight.png" width="360" alt="Settings › Appearance › Highlight: a live preview, the system accent or a colour, border thickness, fill, glow, glass and dimming">
+  <img src="docs/fork/animations.png" width="360" alt="Settings › Appearance › Animations: smooth selection movement and the durations of a one-step and a full-screen move">
+</p>
+<p align="center">
+  <img src="docs/fork/permissions.png" width="720" alt="Settings › Permissions: each permission with its status and a button to System Settings">
+</p>
 
 Pro features and their licence are upstream's: if you use them, [buy AltTab Pro](https://alt-tab.app) and support
 lwouis.
