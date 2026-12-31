@@ -35,7 +35,7 @@ class PreferencesMigrations {
         let doneKey = "forkMenubarIconAlf"
         guard Self.defaults.string(forKey: doneKey) == nil else { return }
         if let old = Self.defaults.string(forKey: "menubarIcon"), let i = Int(old), (0...5).contains(i) {
-            let style = [MenubarIconPreference.alfOutlined, .alfFilled, .alfColored][i % 3]
+            let style = [MenubarIconPreference.alfEars, .alfEarsWindow, .alfColored][i % 3]
             Self.defaults.set(style.indexAsString, forKey: "menubarIcon")
         }
         Self.defaults.set("true", forKey: doneKey)

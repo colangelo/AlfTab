@@ -6,13 +6,13 @@ enum MenubarIconPreference: CaseIterable, MacroPreference {
     case legacyOutlined
     case legacyFilled
     case legacyColored
-    // The fork's own mark (menubar-6/7/8.pdf): first in the picker and the default in the fork build.
-    case alfOutlined
-    case alfFilled
+    // The fork's own mark (menubar-6/7/8.pdf): the ears alone, the ears behind a window (the default in the fork build), coloured.
+    case alfEars
+    case alfEarsWindow
     case alfColored
 
-    static let alfIcons: [Self] = [.alfFilled, .alfOutlined, .alfColored]
-    static let defaultIcon = ForkBuild.enabled ? Self.alfFilled : Self.filled
+    static let alfIcons: [Self] = [.alfEarsWindow, .alfEars, .alfColored]
+    static let defaultIcon = ForkBuild.enabled ? Self.alfEarsWindow : Self.filled
     static let displayOrder = ForkBuild.enabled
         ? alfIcons + allCases.filter { !alfIcons.contains($0) }
         : [defaultIcon] + allCases.filter { $0 != defaultIcon && !alfIcons.contains($0) }
@@ -28,8 +28,8 @@ enum MenubarIconPreference: CaseIterable, MacroPreference {
             case .legacyOutlined: return "  "
             case .legacyFilled: return "  "
             case .legacyColored: return "  "
-            case .alfOutlined: return "   "
-            case .alfFilled: return "   "
+            case .alfEars: return "   "
+            case .alfEarsWindow: return "   "
             case .alfColored: return "   "
         }
     }
